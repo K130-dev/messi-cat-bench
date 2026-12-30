@@ -139,7 +139,8 @@
       },
       "display_score": "4.63",
       "comment": "斜向机位和侧光强化了空间感，毛发和围巾的局部细节略弱。抽绳连接到底角，约 2.5 至 4 秒袋口受压、包身起褶又回弹，最后只露尾巴。环境声与布料摩擦声清晰，强弱随动作变化。",
-      "poster": "posters/2.6.webp"
+      "poster": "posters/2.6.webp",
+      "brand": "seedance"
     },
     {
       "rank": 2,
@@ -172,7 +173,8 @@
       },
       "display_score": "4.00",
       "comment": "脸型、虎斑和围巾细节接近参考，开头猫的后半身被裁切。包口有收拢特征，但宽肩带更像普通背包。结尾只露尾巴，包身承重变化偏小。轻快配乐下仍能听到后段摩擦声。",
-      "poster": "posters/2.5-flash.webp"
+      "poster": "posters/2.5-flash.webp",
+      "brand": "seedance"
     },
     {
       "rank": 3,
@@ -205,7 +207,8 @@
       },
       "display_score": "3.81",
       "comment": "景别较宽，包口的绳孔清楚，背带和束口结构相互独立。猫略显瘦长，终帧还露出一小截背。包身有一定形变。光影较平，配乐突出，动作声不够清楚。",
-      "poster": "posters/2.0.webp"
+      "poster": "posters/2.0.webp",
+      "brand": "seedance"
     },
     {
       "rank": 4,
@@ -238,7 +241,8 @@
       },
       "display_score": "3.50",
       "comment": "猫与围巾的细节清楚，近景同时裁掉部分猫和包。包采用拉链开口，结尾臀部仍明显可见，包身受力变化小。背景音乐较突出，关键接触声较弱。",
-      "poster": "posters/2.6-flash.webp"
+      "poster": "posters/2.6-flash.webp",
+      "brand": "seedance"
     }
   ],
   "rubric": [

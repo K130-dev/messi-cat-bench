@@ -1,0 +1,39 @@
+{
+  "title": "Cat climbing into a yellow drawstring backpack",
+  "prompt": "Keep the cat’s appearance and blue-and-white striped scarf identical to the reference image. The scene is a bright, empty room with a light gray floor and off-white walls. The cat stands on the left. A yellow drawstring backpack stands upright on the right, its opening facing up and naturally spread open. The cat climbs inside until only its tail is visible. Use a fixed camera and a single continuous shot. Keep the entire cat and backpack in frame throughout.",
+  "metrics": {
+    "subject": "Subject consistency",
+    "objects": "Object fidelity",
+    "scarf": "Scarf fidelity",
+    "backpack": "Drawstring backpack accuracy",
+    "scene_camera": "Scene and camera",
+    "action": "Action completion",
+    "motion": "Motion quality",
+    "physics": "Physical realism",
+    "visual": "Visual and technical quality",
+    "aesthetics": "Cinematography",
+    "image_quality": "Image quality",
+    "audio": "Sound and sync",
+    "sound_fit": "Sound quality and fit",
+    "sync": "Audio timing"
+  },
+  "comments": {
+    "2.6": "The angled view and side lighting give the scene depth. Fine detail in the fur and scarf is slightly soft. The drawstrings connect to the bottom corners. From about 2.5 to 4 seconds, the rim compresses and the fabric creases, then springs back. Only the tail remains visible. Room tone and fabric rustling are clear, and the sound level follows the movement.",
+    "2.5-flash": "The face, tabby markings and scarf closely match the reference. The cat’s hindquarters are cropped at the start. The opening gathers, but the wide shoulder straps look more like those of a conventional backpack. Only the tail remains visible at the end. The bag barely reacts to the cat’s weight. Fabric rustling comes through the upbeat music toward the end.",
+    "2.0": "The wider shot shows the eyelets clearly. The shoulder straps and drawstring are separate. The cat looks a little too long and lean, and a sliver of its back is still visible in the final frame. The bag deforms somewhat. The lighting is flat and the prominent music makes movement sounds hard to hear.",
+    "2.6-flash": "The cat and scarf are detailed, though the close framing crops both the cat and the bag. The bag has a zipper. The cat’s hindquarters are still clearly visible at the end, and the bag barely responds to its weight. Background music dominates, making key contact sounds hard to hear."
+  },
+  "rubric": [
+    ["① Subject consistency", "The cat changes identity or is severely distorted.", "The silver tabby is recognizable, but the face, build or white markings differ noticeably.", "The round face, forehead stripes, white muzzle and paws, body markings and ringed tail match the reference wherever visible. Identity stays consistent in motion."],
+    ["② Scarf fidelity", "The scarf is missing or the style is completely wrong.", "The blue and white are recognizable, but the cut, stripes or details differ noticeably.", "The broad blue-and-white stripes, black trim, neckline and visible badges match the reference and stay stable in motion."],
+    ["② Drawstring backpack accuracy", "The bag is missing or is the wrong kind of object.", "A yellow backpack is recognizable, but the closure or straps are inaccurate.", "The soft yellow bag has a convincing drawstring closure and a clear way to carry it on both shoulders."],
+    ["③ Scene and camera", "The setting, placement or camera differs substantially from the prompt.", "The shot broadly follows the prompt but has obvious cropping or camera drift.", "A bright, empty room has a pale gray floor and off-white walls. The cat is on the left and the upright, open bag is on the right. A single fixed shot keeps both fully in frame."],
+    ["④ Action completion", "The cat does not climb into the bag on its own.", "The cat gets only partway in, or a key part of the action is skipped.", "The cat climbs in under its own power in one continuous action, leaving only the tail visible."],
+    ["⑤ Motion quality", "The cat jumps between positions, freezes or moves its limbs incoherently.", "The action is clear, but leg pushes or shifts in weight are abrupt.", "Leaning forward, raising the paws, pushing off with the hind legs, tucking in and moving the tail flow naturally."],
+    ["⑥ Physical realism", "The cat passes through the bag, merges with it or disappears.", "The cat enters through the opening, but compression and weight have little effect.", "Contact points, forces, occlusion, fabric deformation and rebound are consistent with one another."],
+    ["⑦ Cinematography", "Lighting or composition makes the action hard to see.", "The subject is clear, but light, color and depth are unremarkable.", "Composition, viewpoint, lighting, color and depth work together to create a well-composed shot."],
+    ["⑦ Image quality", "Severe blur, flicker or broken textures.", "The image is readable, but detail or stability is visibly lacking.", "Fur and fabric are crisp, noise is low and motion introduces no obvious flicker or texture drift."],
+    ["⑧ Sound quality and fit", "Audio is missing, severely distorted or clearly out of place.", "The audio is audible, but ambience or action sounds are weak or masked.", "Clean, balanced sound fits the indoor setting and conveys key contact sounds clearly."],
+    ["⑧ Audio timing", "The sounds conflict with the action or there is no usable audio.", "Timing is broadly correct, but key sounds are missing or misplaced.", "The timing and intensity of sounds match paw strikes, contact with the bag and compression."]
+  ]
+}

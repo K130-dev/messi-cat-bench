@@ -61,10 +61,26 @@ def weighted(items, scores, subscores, scale):
     return total
 
 
-def check_task(task, media):
+def check_english(task, data, folder):
+    require(all(task.get("en", {}).get(k) for k in ("name", "description")), "请填写英文题目和说明")
+    en = read(asset(folder, "en.json"))
+    require(en.get("prompt") and en.get("title"), "英文提示词或标题为空")
+    for dim in data["method"]["dimensions"]:
+        for item in [dim, *dim["subitems"]]:
+            require(en["metrics"].get(item["id"]), f'缺少英文评分项 {item["id"]}')
+    for sample in data["samples"]:
+        require(en["comments"].get(sample["id"]), f'缺少英文评语 {sample["id"]}')
+    rubric = en.get("rubric", [])
+    require(len(rubric) == len(data.get("rubric", [])) and all(
+        len(row) == 4 and all(row) for row in rubric
+    ), "英文评分参照不完整")
+
+
+def check_task(task, media, brands):
     require(re.fullmatch(r"[a-z0-9-]+", task["id"]), "题目 ID 只能使用小写字母、数字和连字符")
     folder = ROOT / task["id"]
     data = read(asset(folder, "benchmark.json"))
+    check_english(task, data, folder)
     if task.get("art"):
         asset(folder, task["art"])
     if data.get("reference"):
@@ -75,6 +91,7 @@ def check_task(task, media):
     samples = data["samples"]
     unique(samples)
     for sample in samples:
+        require(sample.get("brand") in brands, f'{sample["name"]} 未配置品牌')
         video = asset(folder, sample["video"])
         asset(folder, sample["poster"])
         if media:
@@ -93,5 +110,12 @@ if __name__ == "__main__":
     tasks = read(ROOT / "index.json")
     unique(tasks)
     args = parser.parse_args()
+    logos = ROOT.parent / "assets" / "brands"
+    brands = read(logos / "index.json")
+    for key, brand in brands.items():
+        require(brand.get("modelLogo") or brand.get("companyLogo"), f"{key} 缺少标志")
+        for field in ("modelLogo", "companyLogo"):
+            if brand.get(field):
+                asset(logos, brand[field])
     for task in tasks:
-        check_task(task, args.media)
+        check_task(task, args.media, brands)

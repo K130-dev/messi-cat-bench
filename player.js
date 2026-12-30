@@ -1,4 +1,5 @@
-import { $, icon, escape } from "./ui.js";
+import { t } from "./locale.js";
+import { $, icon, escape, modelLabel } from "./ui.js";
 
 export function createPlayer(data, rows, base) {
   const { fps, frames, settings, samples } = data;
@@ -24,7 +25,10 @@ export function createPlayer(data, rows, base) {
     frame = Math.min(last, Math.max(0, position));
     seek.value = frame;
     $("#time").textContent = (frame / fps).toFixed(2);
-    seek.setAttribute("aria-valuetext", `第 ${frame + 1} 帧，共 ${frames} 帧`);
+    seek.setAttribute(
+      "aria-valuetext",
+      t(`第 ${frame + 1} 帧，共 ${frames} 帧`, `Frame ${frame + 1} of ${frames}`),
+    );
   }
 
   function move(position) {
@@ -38,10 +42,10 @@ export function createPlayer(data, rows, base) {
 
   function setPlaying(value) {
     playing = value;
-    const label = playing ? "暂停" : "播放";
+    const label = playing ? t("暂停", "Pause") : t("播放", "Play");
     toggle.innerHTML = icon(playing ? "pause" : "play");
     toggle.setAttribute("aria-label", label);
-    toggle.title = label + " (空格)";
+    toggle.title = label + t(" (空格)", " (Space)");
   }
 
   function pause() {
@@ -124,12 +128,13 @@ export function createPlayer(data, rows, base) {
       track.video.muted = !on;
       track.audio.innerHTML = icon(on ? "sound" : "mute");
       track.audio.setAttribute("aria-pressed", String(on));
-      track.audio.title = track.audio.ariaLabel = (on ? "静音 " : "播放原声 ") + track.sample.name;
+      track.audio.title = track.audio.ariaLabel =
+        (on ? t("静音 ", "Mute ") : t("播放原声 ", "Unmute ")) + track.sample.name;
     }
   }
 
   function renderComparison() {
-    scores.innerHTML = `<table><thead><tr><th>评分项</th>${tracks.map((t) => `<th>${escape(t.sample.name)}</th>`).join("")}</tr></thead>
+    scores.innerHTML = `<table><thead><tr><th>${t("评分项", "Metric")}</th>${tracks.map((t) => `<th>${modelLabel(t.sample)}</th>`).join("")}</tr></thead>
       <tbody>${rows
         .map((row) => {
           const values = tracks.map((t) => row.get(t.sample));
@@ -148,7 +153,7 @@ export function createPlayer(data, rows, base) {
     scores.hidden = !enabled;
     $("#controls").hidden = enabled;
     stage.hidden = enabled;
-    compare.textContent = enabled ? "返回视频" : "查看分项";
+    compare.textContent = enabled ? t("返回视频", "Back to video") : t("查看分项", "Scores");
     compare.setAttribute("aria-expanded", String(enabled));
     if (enabled) renderComparison();
     else move(frame);
@@ -156,12 +161,12 @@ export function createPlayer(data, rows, base) {
 
   function load(track, sample) {
     track.sample = sample;
-    track.label.textContent = sample.name;
+    track.label.innerHTML = modelLabel(sample);
     const video = track.video;
     video.src = base + sample.video;
     video.poster = base + sample.poster;
     video.defaultPlaybackRate = video.playbackRate = Number(speed.value);
-    video.setAttribute("aria-label", sample.name + " 原片");
+    video.setAttribute("aria-label", sample.name + t(" 原片", " original clip"));
     for (const other of tracks) {
       for (const option of other.select.options) {
         option.disabled = tracks.some((t) => t !== other && t.sample.id === option.value);
@@ -174,7 +179,7 @@ export function createPlayer(data, rows, base) {
     panel.innerHTML = `<div class="track-head">
       <div class="track-name">
         <strong></strong>${pair ? icon("down") : ""}
-        <select aria-label="${tracks.length ? "右侧" : "左侧"}模型" ${pair ? "" : "hidden"}></select>
+        <select aria-label="${tracks.length ? t("右侧模型", "Right model") : t("左侧模型", "Left model")}" ${pair ? "" : "hidden"}></select>
       </div>
       <button class="icon" ${settings.generate_audio ? "" : "hidden"}></button>
       </div><video preload="auto" playsinline muted></video>`;
@@ -238,7 +243,11 @@ export function createPlayer(data, rows, base) {
 
   return (selected, pair = false) => {
     const count = selected.length;
-    $("#player-title").textContent = pair ? "两两对比" : count === 1 ? "样片播放" : "同步播放";
+    $("#player-title").textContent = pair
+      ? t("两两对比", "Compare two")
+      : count === 1
+        ? t("样片播放", "Sample")
+        : t("同步播放", "Synchronized playback");
     dialog.style.setProperty("--columns", Math.min(4, count));
     dialog.style.setProperty("--ratio", w / h);
     dialog.classList.toggle("multiple", count > 2);

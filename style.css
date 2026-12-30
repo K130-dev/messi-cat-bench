@@ -370,7 +370,7 @@ article {
 .card-head strong {
   font-weight: 660;
 }
-.card-head span {
+.card-head .score {
   display: flex;
   align-items: center;
   gap: 4px;
@@ -830,7 +830,7 @@ input {
   .tools {
     gap: 16px;
   }
-  .tools span {
+  .tools a span {
     display: none;
   }
   .brand {
@@ -946,7 +946,7 @@ input {
     min-height: 50px;
     padding: 0 10px;
   }
-  .card-head span {
+  .card-head .score {
     font-size: 16px;
     gap: 2px;
   }
@@ -1059,7 +1059,7 @@ input {
     padding: 9px 10px;
     gap: 3px;
   }
-  .card-head span {
+  .card-head .score {
     font-size: 15px;
     width: 100%;
     justify-content: space-between;
@@ -1121,5 +1121,264 @@ input {
   }
   .dialog-head {
     gap: 6px;
+  }
+}
+
+/* Shared model identities and language controls */
+.model {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  vertical-align: middle;
+}
+.model-logo {
+  flex: none;
+  width: 1.3em;
+  height: 1.3em;
+}
+#language {
+  gap: 5px;
+  min-height: 36px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+#language svg {
+  width: 18px;
+  height: 18px;
+}
+.tools {
+  gap: 20px;
+}
+:lang(en) #stage[aria-busy]::after {
+  content: "Loading clips…";
+}
+:lang(en) #ranking thead button {
+  white-space: normal;
+  max-width: 8em;
+  line-height: 1.35;
+}
+:lang(en) #ranking thead th {
+  padding: 14px 6px;
+}
+:lang(en) #ranking th:nth-child(2) button {
+  white-space: nowrap;
+}
+:lang(en) .intro p {
+  max-width: 32em;
+}
+:lang(en) .eyebrow {
+  letter-spacing: 0.35px;
+}
+:lang(en) li small {
+  font-size: 12px;
+}
+:lang(en) .hint {
+  line-height: 1.6;
+}
+:lang(en) .intro h1 {
+  letter-spacing: -0.045em;
+}
+#content details {
+  margin-top: 16px;
+  font-size: 14px;
+}
+#content details p {
+  margin-top: 8px;
+}
+#version,
+.score {
+  flex: none;
+}
+#comparison .model {
+  white-space: normal;
+}
+#comparison th {
+  white-space: normal;
+}
+@media (max-width: 1200px) {
+  .tools {
+    gap: 14px;
+  }
+  nav {
+    gap: 26px;
+  }
+  .card-head {
+    padding-inline: 10px;
+    font-size: 14px;
+  }
+  .card-head .score {
+    font-size: 16px;
+  }
+}
+@media (min-width: 921px) and (max-width: 1010px) {
+  .card-head {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .card-head .score {
+    font-size: 15px;
+    gap: 0;
+  }
+}
+@media (max-width: 1050px) {
+  .tools a span {
+    display: none;
+  }
+  :lang(en) nav {
+    gap: 16px;
+  }
+}
+@media (max-width: 920px) {
+  .tools {
+    gap: 12px;
+  }
+  :lang(en) nav {
+    font-size: 13px;
+  }
+  .card-head {
+    font-size: 15px;
+  }
+}
+@media (min-width: 741px) and (max-width: 825px) {
+  .tools .arrow,
+  .tools #library svg {
+    display: none;
+  }
+  #library {
+    padding: 0 7px;
+  }
+  .brand {
+    font-size: 17px;
+    gap: 4px;
+  }
+  .tools {
+    gap: 9px;
+  }
+}
+@media (max-width: 740px) {
+  .tools {
+    gap: 11px;
+  }
+  .card-head {
+    font-size: 13px;
+  }
+  #comparison .model {
+    font-size: 11px;
+    flex-direction: column;
+  }
+  #comparison th:first-child {
+    min-width: 96px;
+  }
+  #comparison .sub th {
+    padding-left: 14px;
+  }
+  :lang(en) h1 {
+    font-size: clamp(24px, 4.4vw, 32px);
+  }
+  :lang(en) #player-title {
+    font-size: 14px;
+  }
+  :lang(en) #compare-scores {
+    font-size: 12px;
+    padding: 0 7px;
+  }
+  :lang(en) .intro p {
+    line-height: 1.45;
+  }
+  :lang(en) .intro .actions button {
+    padding: 0 8px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 560px) {
+  .card-head {
+    font-size: clamp(11.5px, 3.25vw, 14px);
+    padding-inline: 8px;
+  }
+  .card-head .score {
+    font-size: 15px;
+  }
+  :lang(en) #art {
+    right: -30%;
+    width: 105%;
+  }
+  :lang(en) h1 {
+    font-size: clamp(24px, 7.7vw, 32px);
+  }
+  :lang(en) .intro .actions button {
+    padding: 0 7px;
+  }
+  :lang(en) .toolbar h2 {
+    font-size: 16px;
+  }
+  :lang(en) #count {
+    display: none;
+  }
+  :lang(en) #ranking th:nth-child(2) button {
+    white-space: normal;
+    text-align: left;
+  }
+  :lang(en) #ranking thead th {
+    padding: 12px 4px;
+  }
+  :lang(en) .toolbar .actions button {
+    font-size: 12px;
+    padding-inline: 7px;
+  }
+  :lang(en) #metric {
+    max-width: 42vw;
+  }
+  :lang(en) footer {
+    gap: 10px;
+    font-size: 11px;
+  }
+  :lang(en) nav {
+    gap: 0;
+  }
+}
+@media (max-width: 450px) {
+  .tools {
+    gap: 9px;
+  }
+  .tools .arrow,
+  #language svg {
+    display: none;
+  }
+  #language {
+    font-size: 12px;
+  }
+  :lang(en) .toolbar .actions svg,
+  :lang(en) .intro .actions svg {
+    display: none;
+  }
+}
+@media (max-width: 385px) {
+  .tools {
+    gap: 7px;
+  }
+  #library {
+    padding-inline: 5px;
+  }
+  .tools #library svg {
+    display: none;
+  }
+  .card-head {
+    letter-spacing: -0.4px;
+    padding-inline: 6px;
+  }
+  :lang(en) .toolbar .actions {
+    gap: 5px;
+  }
+  :lang(en) .toolbar .actions button {
+    font-size: 11px;
+  }
+  :lang(en) .toolbar h2 {
+    font-size: 15px;
+  }
+  :lang(en) .intro p {
+    font-size: 12px;
+  }
+  :lang(en) footer {
+    font-size: 10px;
   }
 }

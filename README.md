@@ -1,5 +1,9 @@
 # Messi Cat Bench
 
+[中文版](https://k130-dev.github.io/messi-cat-bench/?lang=zh) · [English](https://k130-dev.github.io/messi-cat-bench/?lang=en)
+
+Compare AI video models on the same cat video tasks. Watch original clips in sync, inspect individual frames, and explore the scores and reviews. Each task has its own leaderboard.
+
 以同一只戴蓝白围巾的银灰虎斑猫为主角，对比 AI 视频模型在不同任务中的表现。每道题独立展示提示词、参考图、生成参数、样片、评语和评分标准。排名只在当前题目内有效。
 
 目前收录《小猫钻书包》V1.2。四款 Seedance 模型使用同一张主体参考照与相同提示词，随机种子为 0130，每款一条有声原片。题图由参考照生成，模型实际输入见[原图](tasks/cat-backpack/reference/cat.jpg)。
@@ -27,5 +31,11 @@ python3 serve.py
 3. `samples` 中每项对应一个模型。填写唯一的 `id`、名称、名次、评论、`video`、`poster`、`scores`、`subscores` 和保留小数位的字符串 `display_score`。同一题使用相同画幅、帧率与帧数的 MP4，推荐 H.264 和 AAC。时间轴从第 0 帧到第 `frames - 1` 帧。封面可以通过 FFmpeg 提取。
 4. 在 `method.dimensions` 中定义评分项和权重。独立评分项取整数，含小项的维度先加权计算，最后汇总并四舍五入。可选的 `rubric` 每行依次是名称和 1、3、5 分的参照描述。
 5. 运行 `python3 validate.py` 检查素材路径、权重、分数与名次。安装 FFmpeg 后可运行 `python3 validate.py --media` 同时核对帧数、帧率、宽高比和音轨。
+
+## 双语内容和品牌标志
+
+- 在题目库条目的 `en` 中填写 `name` 和 `description`，在题目目录加入 [en.json](tasks/cat-backpack/en.json)。按评分项 ID 和样片 ID 写入翻译。两种语言共用视频与分数，英文版提供中文原始提示词。链接中的 `?lang=en` 或 `?lang=zh` 优先于浏览器保存的选择。
+- 在[品牌表](assets/brands/index.json)中登记模型品牌。样片的 `brand` 使用该表的键。优先使用 `modelLogo`，未设置或加载失败时使用 `companyLogo`。标志文件和品牌表放在同一目录。
+- 字节跳动标志来自 [Lobe Icons](https://github.com/lobehub/lobe-icons) 的 `@lobehub/icons-static-svg` 1.107.0，附 [MIT 许可](assets/brands/LICENSE.txt)。商标归各自权利人所有。
 
 字体 Inter 使用 [SIL Open Font License](assets/Inter-OFL.txt)。
