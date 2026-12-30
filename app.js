@@ -1,4 +1,4 @@
-import { createPlayer } from "./player.js";
+import { createPlayer } from "./player.js?v=2";
 
 import { english, language, t, translatePage, translateTask } from "./locale.js";
 import { $, icon, escape, modelLabel } from "./ui.js";
@@ -32,7 +32,7 @@ function detail(title, html, sample) {
 }
 
 function library(tasks, current) {
-  const view = ["#ranking", "#method"].includes(location.hash) ? location.hash : "#gallery";
+  const view = location.hash === "#ranking" ? "#ranking" : "#gallery";
   detail(
     t("题目库", "Tasks"),
     tasks
@@ -131,9 +131,8 @@ function gallery(data, base, rows) {
   const [width, height] = settings.ratio.split(":").map(Number);
   $("#cards").classList.toggle("wide", width >= height);
   $("#count").textContent = samples.length;
-  $("#pair").hidden = $("#sync").hidden = samples.length < 2;
-  $("#pair").onclick = () => show(samples.slice(0, 2), true);
-  $("#sync").onclick = () => show(samples);
+  $("#pair").hidden = samples.length < 2;
+  $("#pair").onclick = () => show(samples[0], samples[1]);
   for (const sample of samples) {
     const name = escape(sample.name);
     const card = document.createElement("article");
@@ -148,7 +147,7 @@ function gallery(data, base, rows) {
         <span>${icon("play")}${length}${icon("expand")}</span>
       </button>`;
     card.querySelector(".card-head").onclick = () => breakdown(sample, rows);
-    card.querySelector(".poster").onclick = () => show([sample]);
+    card.querySelector(".poster").onclick = () => show(sample);
     $("#cards").append(card);
   }
 }
@@ -206,39 +205,13 @@ function ranking(task, data, rows) {
   $("#csv").download = task.id + "-" + data.version + "-" + language + ".csv";
 }
 
-function method(data) {
-  const { method, settings, rubric } = data;
-  const { dimensions, scale } = method;
+function renderScope(method) {
   $("#scope").innerHTML =
     icon("info") +
     t(
       `每款模型生成 ${method.samples_per_model} 条样片，采用${method.blind ? "盲评" : "非盲评"}。满分 ${method.scale[1]} 分，成绩仅反映本组样片的表现。`,
-      `${method.samples_per_model} ${method.samples_per_model === 1 ? "clip" : "clips"} per model. ${method.blind ? "Reviewers did not know the model names." : "Reviewers knew the model names."} Scores are out of ${scale[1]} and apply only to these clips.`,
+      `${method.samples_per_model} ${method.samples_per_model === 1 ? "clip" : "clips"} per model. ${method.blind ? "Reviewers did not know the model names." : "Reviewers knew the model names."} Scores are out of ${method.scale[1]} and apply only to these clips.`,
     );
-  $("#method-content").innerHTML = `
-    <h3>${t("生成条件", "Generation settings")}</h3><p>${escape(data.prompt)}</p>
-    <p>${data.reference ? t("单张主体参考图 · ", "One subject reference image · ") : ""}${escape(settings.resolution)} · ${escape(settings.ratio)} ·
-    ${settings.duration} ${t("秒", "s")} · ${data.fps} FPS · ${settings.generate_audio ? t("开启声音", "Audio on") : t("关闭声音", "Audio off")} · ${t("随机种子", "Seed")} ${escape(data.seed_label ?? settings.seed)}</p>
-    <h3>${t("评分方式", "Scoring")}</h3>
-    <p>${t(`每个独立评分项取 ${scale[0]} 至 ${scale[1]} 的整数。先按权重计算含小项的维度分，再加权汇总 ${dimensions.length} 个维度。计算过程保留完整精度，最终得分四舍五入保留 ${method.decimals} 位小数。`, `Each individual rating is a whole number from ${scale[0]} to ${scale[1]}. We average the subratings using their assigned weights, then combine the ${dimensions.length} weighted metrics. Only the final score is rounded, to ${method.decimals} decimal places, with ties rounded up.`)}</p>
-    <ul>${dimensions
-      .map(
-        (dim) => `<li>${escape(dim.name)} <b>${dim.weight * 100}%</b>
-      ${dim.subitems.length ? `<small>${dim.subitems.map((item) => escape(item.name) + " " + item.weight * 100 + "%").join(" · ")}</small>` : ""}</li>`,
-      )
-      .join("")}</ul>
-    ${
-      rubric
-        ? `<h3>${t("评分参照", "Scoring rubric")}</h3>${rubric
-            .map(
-              ([label, low, mid, high]) => `
-      <details><summary>${escape(label)}</summary>
-        <p>1 ${t("分　", "· ")}${escape(low)}</p><p>3 ${t("分　", "· ")}${escape(mid)}</p><p>5 ${t("分　", "· ")}${escape(high)}</p>
-      </details>`,
-            )
-            .join("")}`
-        : ""
-    }`;
 }
 
 async function init() {
@@ -267,11 +240,11 @@ async function init() {
   topic(task, data, base);
   gallery(data, base, rows);
   ranking(task, data, rows);
-  method(data);
+  renderScope(data.method);
 
   function navigate() {
     document.querySelectorAll("dialog[open]").forEach((dialog) => dialog.close());
-    const hash = ["#ranking", "#method"].includes(location.hash) ? location.hash : "#gallery";
+    const hash = location.hash === "#ranking" ? "#ranking" : "#gallery";
     document.querySelectorAll(".views section").forEach((view) => (view.hidden = view !== $(hash)));
     for (const link of document.querySelectorAll("nav a")) {
       if (link.hash === hash) {

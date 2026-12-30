@@ -2,14 +2,14 @@
 
 [中文版](https://k130-dev.github.io/messi-cat-bench/?lang=zh) · [English](https://k130-dev.github.io/messi-cat-bench/?lang=en)
 
-Compare AI video models on the same cat video tasks. Watch original clips in sync, inspect individual frames, and explore the scores and reviews. Each task has its own leaderboard.
+Compare AI video models on the same cat video tasks. Compare two original clips side by side, inspect individual frames, and explore the scores and reviews. Each task has its own leaderboard.
 
 以同一只戴蓝白围巾的银灰虎斑猫为主角，对比 AI 视频模型在不同任务中的表现。每道题独立展示提示词、参考图、生成参数、样片、评语和评分标准。排名只在当前题目内有效。
 
 目前收录《小猫钻书包》V1.2。四款 Seedance 模型使用同一张主体参考照与相同提示词，随机种子为 0130，每款一条有声原片。题图由参考照生成，模型实际输入见[原图](tasks/cat-backpack/reference/cat.jpg)。
 
 - 点击封面播放原片，点击模型名称或分数查看分项和评语。封面只截取了视频的一帧，播放器保留完整画幅。
-- 同步播放默认静音，点某一条的扬声器可单独听它的原声。两两对比支持在相同进度替换模型。使用左右方向键逐帧查看，空格播放或暂停。
+- 两两对比默认静音，点击扬声器可单独听一条样片的原声。切换模型时会保留播放进度。使用左右方向键逐帧查看，空格播放或暂停。
 - 在排行榜中选择评分项可按该项排序，同分并列。CSV 由当前题的分数直接生成，包含各维度和小项。
 - 在题目库中切换题目会保留当前栏目。可分享独立地址，例如 `?task=cat-backpack#ranking`。
 

@@ -10,8 +10,8 @@
     <title>Messi Cat Bench · AI 视频生成评测</title>
     <link rel="icon" href="assets/messi.svg" />
     <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="style.css" />
-    <script type="module" src="app.js"></script>
+    <link rel="stylesheet" href="style.css?v=2" />
+    <script type="module" src="app.js?v=2"></script>
   </head>
   <body>
     <header>
@@ -22,7 +22,6 @@
         <nav aria-label="主导航" data-label="Main navigation">
           <a href="#gallery"><span data-en="Samples">样片对比</span></a>
           <a href="#ranking"><span data-en="Leaderboard">排行榜</span></a>
-          <a href="#method"><span data-en="Methodology">评测方法</span></a>
         </nav>
         <div class="tools">
           <button id="language" aria-label="Switch to English" data-label="切换到中文">
@@ -77,11 +76,8 @@
             <h2><span data-en="Model samples">模型样片</span> <small id="count"></small></h2>
             <div id="specs"></div>
             <div class="actions">
-              <button id="pair">
+              <button class="primary" id="pair">
                 <svg><use href="assets/icons.svg#i-pair" /></svg><span data-en="Compare two">两两对比</span>
-              </button>
-              <button class="primary" id="sync">
-                <svg><use href="assets/icons.svg#i-play" /></svg><span data-en="Play all">同步播放</span>
               </button>
             </div>
           </div>
@@ -114,17 +110,11 @@
             >
           </p>
         </section>
-        <section id="method" hidden>
-          <div class="toolbar">
-            <h2><span data-en="Methodology">评测方法</span></h2>
-          </div>
-          <div id="method-content"></div>
-        </section>
         <p id="scope"></p>
       </div>
     </main>
     <footer class="wrap">
-      <strong>Messi Cat Bench</strong><a href="#method"><span data-en="Methodology">评测方法</span></a
+      <strong>Messi Cat Bench</strong><a href="#gallery"><span data-en="Samples">样片对比</span></a
       ><a href="#ranking"><span data-en="Leaderboard">排行榜</span></a>
     </footer>
 

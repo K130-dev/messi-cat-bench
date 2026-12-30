@@ -241,21 +241,17 @@ export function createPlayer(data, rows, base) {
     stage.replaceChildren();
   };
 
-  return (selected, pair = false) => {
-    const count = selected.length;
-    $("#player-title").textContent = pair
-      ? t("两两对比", "Compare two")
-      : count === 1
-        ? t("样片播放", "Sample")
-        : t("同步播放", "Synchronized playback");
-    dialog.style.setProperty("--columns", Math.min(4, count));
+  return (first, second) => {
+    const pair = Boolean(second);
+    $("#player-title").textContent = pair ? t("两两对比", "Compare two") : t("样片播放", "Sample");
+    dialog.style.setProperty("--columns", pair ? 2 : 1);
     dialog.style.setProperty("--ratio", w / h);
-    dialog.classList.toggle("multiple", count > 2);
     speed.value = "1";
     loop.setAttribute("aria-pressed", "false");
     $("#error").hidden = true;
-    selected.forEach((sample) => makeTrack(sample, pair));
-    sound(settings.generate_audio && count === 1 ? tracks[0] : null);
+    makeTrack(first, pair);
+    if (pair) makeTrack(second, true);
+    sound(settings.generate_audio && !pair ? tracks[0] : null);
     frame = 0;
     showScores(false);
     dialog.showModal();
