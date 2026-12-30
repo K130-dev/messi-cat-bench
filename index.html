@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Messi Cat Bench 以同一只小猫为主角，对比不同 AI 视频模型的生成样片、分项成绩与评测依据。"
+    />
+    <title>Messi Cat Bench · AI 视频生成评测</title>
+    <link rel="icon" href="assets/messi.svg" />
+    <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap mast">
+        <a class="brand" href="./"
+          ><img width="38" height="38" src="assets/messi.svg" alt="" />Messi Cat Bench</a
+        >
+        <nav aria-label="主导航">
+          <a href="#gallery">样片对比</a>
+          <a href="#ranking">排行榜</a>
+          <a href="#method">评测方法</a>
+        </nav>
+        <div class="tools">
+          <button id="library" aria-haspopup="dialog">
+            <svg><use href="assets/icons.svg#i-grid" /></svg>题目库<svg class="arrow">
+              <use href="assets/icons.svg#i-down" />
+            </svg>
+          </button>
+          <a
+            href="https://github.com/K130-dev/messi-cat-bench"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub 公开仓库"
+            ><svg><use href="assets/icons.svg#i-github" /></svg> <span>GitHub</span></a
+          >
+        </div>
+      </div>
+    </header>
+    <noscript>请启用 JavaScript 以查看评测结果。</noscript>
+    <p class="wrap" id="loading" role="status">正在载入评测数据…</p>
+    <main hidden>
+      <section class="hero" aria-labelledby="topic">
+        <div class="wrap">
+          <img id="art" alt="" />
+          <div class="intro">
+            <div class="eyebrow">AI 视频生成评测 <span id="number"></span></div>
+            <div class="title">
+              <h1 id="topic"></h1>
+              <span id="version"></span>
+            </div>
+            <p id="description"></p>
+            <div class="actions">
+              <button id="prompt">
+                <svg><use href="assets/icons.svg#i-doc" /></svg>查看提示词
+              </button>
+              <button id="reference">
+                <svg><use href="assets/icons.svg#i-image" /></svg>参考图
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="wrap views">
+        <section id="gallery" hidden>
+          <div class="toolbar">
+            <h2>模型样片 <small id="count"></small></h2>
+            <div id="specs"></div>
+            <div class="actions">
+              <button id="pair">
+                <svg><use href="assets/icons.svg#i-pair" /></svg>两两对比
+              </button>
+              <button class="primary" id="sync">
+                <svg><use href="assets/icons.svg#i-play" /></svg>同步播放
+              </button>
+            </div>
+          </div>
+          <div id="cards"></div>
+        </section>
+        <section id="ranking" hidden>
+          <div class="toolbar">
+            <h2>排行榜</h2>
+            <div class="actions">
+              <label class="button"
+                ><svg><use href="assets/icons.svg#i-sort" /></svg
+                ><select id="metric" aria-label="排名依据"></select
+              ></label>
+              <a class="button" id="csv" download
+                ><svg><use href="assets/icons.svg#i-download" /></svg>下载 CSV</a
+              >
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table aria-label="各模型评分">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="hint">选择评分项按分数从高到低排序，同分并列。点击模型名称可查看评分明细与评语。</p>
+        </section>
+        <section id="method" hidden>
+          <div class="toolbar"><h2>评测方法</h2></div>
+          <div id="method-content"></div>
+        </section>
+        <p id="scope"></p>
+      </div>
+    </main>
+    <footer class="wrap">
+      <strong>Messi Cat Bench</strong><a href="#method">评测方法</a><a href="#ranking">排行榜</a>
+    </footer>
+
+    <dialog id="detail" aria-labelledby="detail-title">
+      <div class="dialog-head">
+        <h2 id="detail-title"></h2>
+        <button class="icon close" aria-label="关闭">
+          <svg><use href="assets/icons.svg#i-close" /></svg>
+        </button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <dialog id="viewer" aria-labelledby="player-title">
+      <div class="dialog-head">
+        <h2 id="player-title"></h2>
+        <button id="compare-scores" aria-expanded="false" aria-controls="comparison">查看分项</button>
+        <button class="icon close" aria-label="关闭">
+          <svg><use href="assets/icons.svg#i-close" /></svg>
+        </button>
+      </div>
+      <div id="stage"></div>
+      <div id="comparison" hidden></div>
+      <div id="controls">
+        <div class="timeline">
+          <output id="time">0.00</output>
+          <input type="range" id="seek" min="0" step="1" value="0" aria-label="播放进度" />
+          <span id="duration"></span>
+        </div>
+        <div class="transport">
+          <button id="previous" class="icon" title="上一帧 (←)" aria-label="上一帧">
+            <svg><use href="assets/icons.svg#i-step" /></svg>
+          </button>
+          <button id="toggle" class="primary icon" aria-label="播放" autofocus></button>
+          <button id="next" class="icon" title="下一帧 (→)" aria-label="下一帧">
+            <svg><use href="assets/icons.svg#i-step" /></svg>
+          </button>
+          <select id="speed" aria-label="播放速度">
+            <option value="0.25">0.25×</option>
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="1.5">1.5×</option>
+            <option value="2">2×</option>
+          </select>
+          <button id="loop" class="icon" title="循环播放" aria-label="循环播放" aria-pressed="false">
+            <svg><use href="assets/icons.svg#i-loop" /></svg>
+          </button>
+        </div>
+        <p id="error" role="alert" hidden>样片加载失败，请检查网络后重新播放。</p>
+      </div>
+    </dialog>
+  </body>
+</html>

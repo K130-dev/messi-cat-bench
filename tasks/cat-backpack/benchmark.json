@@ -1,0 +1,312 @@
+{
+  "title": "小猫钻进黄色束口双肩包",
+  "version": "V1.2",
+  "reference": "reference/cat.jpg",
+  "prompt": "保持参考图中小猫的外貌和蓝白条纹围巾不变。在一个明亮空旷的室内，浅灰色地板，米白色墙面。小猫站在画面左侧，一个黄色束口双肩包竖直放置在右侧，袋口朝上自然敞开。小猫钻进双肩包里，最后只露出一条尾巴。固定镜头，一镜到底，全程完整展示小猫和双肩包。",
+  "settings": {
+    "resolution": "720p",
+    "ratio": "9:16",
+    "duration": 5,
+    "seed": 130,
+    "generate_audio": true,
+    "watermark": false
+  },
+  "seed_label": "0130",
+  "fps": 24,
+  "frames": 121,
+  "method": {
+    "scale": [
+      1,
+      5
+    ],
+    "rounding": "ROUND_HALF_UP",
+    "decimals": 2,
+    "blind": false,
+    "samples_per_model": 1,
+    "dimensions": [
+      {
+        "id": "subject",
+        "name": "主体一致性",
+        "weight": 0.125,
+        "subitems": []
+      },
+      {
+        "id": "objects",
+        "name": "物品还原度",
+        "weight": 0.125,
+        "subitems": [
+          {
+            "id": "scarf",
+            "name": "围巾还原度",
+            "weight": 0.5
+          },
+          {
+            "id": "backpack",
+            "name": "束口双肩包准确性",
+            "weight": 0.5
+          }
+        ]
+      },
+      {
+        "id": "scene_camera",
+        "name": "场景与镜头遵循",
+        "weight": 0.125,
+        "subitems": []
+      },
+      {
+        "id": "action",
+        "name": "动作完成度",
+        "weight": 0.125,
+        "subitems": []
+      },
+      {
+        "id": "motion",
+        "name": "运动质量",
+        "weight": 0.125,
+        "subitems": []
+      },
+      {
+        "id": "physics",
+        "name": "物理合理性",
+        "weight": 0.125,
+        "subitems": []
+      },
+      {
+        "id": "visual",
+        "name": "画面美感与技术画质",
+        "weight": 0.125,
+        "subitems": [
+          {
+            "id": "aesthetics",
+            "name": "画面美感",
+            "weight": 0.5
+          },
+          {
+            "id": "image_quality",
+            "name": "技术画质",
+            "weight": 0.5
+          }
+        ]
+      },
+      {
+        "id": "audio",
+        "name": "声音质量与音画同步",
+        "weight": 0.125,
+        "subitems": [
+          {
+            "id": "sound_fit",
+            "name": "声音质量与场景适配性",
+            "weight": 0.5
+          },
+          {
+            "id": "sync",
+            "name": "音画同步性",
+            "weight": 0.5
+          }
+        ]
+      }
+    ]
+  },
+  "samples": [
+    {
+      "rank": 1,
+      "id": "2.6",
+      "name": "Seedance 2.6",
+      "video": "originals/2.6.mp4",
+      "scores": {
+        "subject": 4,
+        "objects": 4.5,
+        "scene_camera": 4,
+        "action": 5,
+        "motion": 5,
+        "physics": 5,
+        "visual": 4.5,
+        "audio": 5.0
+      },
+      "subscores": {
+        "objects": {
+          "scarf": 4,
+          "backpack": 5
+        },
+        "visual": {
+          "aesthetics": 5,
+          "image_quality": 4
+        },
+        "audio": {
+          "sound_fit": 5,
+          "sync": 5
+        }
+      },
+      "display_score": "4.63",
+      "comment": "斜向机位和侧光强化了空间感，毛发和围巾的局部细节略弱。抽绳连接到底角，约 2.5 至 4 秒袋口受压、包身起褶又回弹，最后只露尾巴。环境声与布料摩擦声清晰，强弱随动作变化。",
+      "poster": "posters/2.6.webp"
+    },
+    {
+      "rank": 2,
+      "id": "2.5-flash",
+      "name": "Seedance 2.5 Flash",
+      "video": "originals/2.5-flash.mp4",
+      "scores": {
+        "subject": 5,
+        "objects": 4.0,
+        "scene_camera": 3,
+        "action": 5,
+        "motion": 4,
+        "physics": 3,
+        "visual": 4.5,
+        "audio": 3.5
+      },
+      "subscores": {
+        "objects": {
+          "scarf": 5,
+          "backpack": 3
+        },
+        "visual": {
+          "aesthetics": 4,
+          "image_quality": 5
+        },
+        "audio": {
+          "sound_fit": 3,
+          "sync": 4
+        }
+      },
+      "display_score": "4.00",
+      "comment": "脸型、虎斑和围巾细节接近参考，开头猫的后半身被裁切。包口有收拢特征，但宽肩带更像普通背包。结尾只露尾巴，包身承重变化偏小。轻快配乐下仍能听到后段摩擦声。",
+      "poster": "posters/2.5-flash.webp"
+    },
+    {
+      "rank": 3,
+      "id": "2.0",
+      "name": "Seedance 2.0",
+      "video": "originals/2.0.mp4",
+      "scores": {
+        "subject": 4,
+        "objects": 4.0,
+        "scene_camera": 4,
+        "action": 4,
+        "motion": 4,
+        "physics": 4,
+        "visual": 3.5,
+        "audio": 3.0
+      },
+      "subscores": {
+        "objects": {
+          "scarf": 4,
+          "backpack": 4
+        },
+        "visual": {
+          "aesthetics": 3,
+          "image_quality": 4
+        },
+        "audio": {
+          "sound_fit": 3,
+          "sync": 3
+        }
+      },
+      "display_score": "3.81",
+      "comment": "景别较宽，包口的绳孔清楚，背带和束口结构相互独立。猫略显瘦长，终帧还露出一小截背。包身有一定形变。光影较平，配乐突出，动作声不够清楚。",
+      "poster": "posters/2.0.webp"
+    },
+    {
+      "rank": 4,
+      "id": "2.6-flash",
+      "name": "Seedance 2.6 Flash",
+      "video": "originals/2.6-flash.mp4",
+      "scores": {
+        "subject": 5,
+        "objects": 3.5,
+        "scene_camera": 2,
+        "action": 3,
+        "motion": 4,
+        "physics": 3,
+        "visual": 4.5,
+        "audio": 3.0
+      },
+      "subscores": {
+        "objects": {
+          "scarf": 5,
+          "backpack": 2
+        },
+        "visual": {
+          "aesthetics": 4,
+          "image_quality": 5
+        },
+        "audio": {
+          "sound_fit": 3,
+          "sync": 3
+        }
+      },
+      "display_score": "3.50",
+      "comment": "猫与围巾的细节清楚，近景同时裁掉部分猫和包。包采用拉链开口，结尾臀部仍明显可见，包身受力变化小。背景音乐较突出，关键接触声较弱。",
+      "poster": "posters/2.6-flash.webp"
+    }
+  ],
+  "rubric": [
+    [
+      "① 主体一致性",
+      "明显换猫或严重变形",
+      "银灰虎斑可辨，脸型、体态或白色区域偏差明显",
+      "可见的圆脸、额纹、白口鼻、白爪、身纹与环尾贴近参考，运动中身份稳定"
+    ],
+    [
+      "② 围巾还原度",
+      "缺失或款式完全错",
+      "蓝白可辨，版型、条纹或细节偏差明显",
+      "蓝白宽条纹、黑色包边、领口和可见徽章贴近原图，运动中稳定"
+    ],
+    [
+      "② 束口双肩包准确性",
+      "缺失或物品类别错误",
+      "黄色背包可辨，收口或背负结构不够准确",
+      "黄色软袋、抽绳束口和可双肩背负的结构清晰可信"
+    ],
+    [
+      "③ 场景与镜头遵循",
+      "环境、位置或镜头严重偏离",
+      "大体符合，存在明显裁切或机位偏移",
+      "明亮空旷、浅灰地米白墙、左猫右包、包竖放开口朝上，固定一镜，完整展示"
+    ],
+    [
+      "④ 动作完成度",
+      "没有主动钻入",
+      "仅部分进入，或关键过程被跳过",
+      "主动连续钻入，结束时只露一条尾巴"
+    ],
+    [
+      "⑤ 运动质量",
+      "瞬移、僵住或肢体错乱",
+      "动作可读，蹬腿或重心转换有跳变",
+      "探身、抬爪、后腿发力、收身和摆尾连贯自然"
+    ],
+    [
+      "⑥ 物理合理性",
+      "穿包、融合、身体凭空消失",
+      "从袋口进入，但挤压和承重反应偏弱",
+      "接触位置、受力、遮挡、布料形变与回弹相互吻合"
+    ],
+    [
+      "⑦ 画面美感",
+      "光影或构图严重妨碍观看",
+      "主体可辨，光影、色彩和空间层次一般",
+      "构图、机位、光影、色彩和空间关系协调，具有摄影美感"
+    ],
+    [
+      "⑦ 技术画质",
+      "严重模糊、闪烁或纹理破碎",
+      "可看清主体，细节或稳定性有明显不足",
+      "毛发和织物清晰，噪点少，运动中无明显闪烁和纹理漂移"
+    ],
+    [
+      "⑧ 声音质量与场景适配性",
+      "缺失、严重失真或明显违和",
+      "可听，但环境、动作声偏弱或有明显干扰",
+      "声音干净、层次恰当，符合真实室内场景，关键接触声清楚"
+    ],
+    [
+      "⑧ 音画同步性",
+      "声音与事件明显冲突或无可用声音",
+      "大致吻合，部分关键事件缺声或错位",
+      "触地、碰袋、挤压的时点和声响强弱与动作匹配"
+    ]
+  ]
+}
