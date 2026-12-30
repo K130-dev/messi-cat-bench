@@ -21,7 +21,7 @@ export function translatePage() {
       if (el.title) el.title = el.dataset.label;
     }
     document.querySelector('meta[name="description"]').content =
-      "Compare AI video models on the same cat video tasks with original clips, scores and detailed reviews.";
+      "Compare AI video models on the same cat video tasks with clips, scores and detailed reviews.";
   }
   document.querySelector("#language").onclick = () => {
     const url = new URL(location.href);
@@ -34,7 +34,6 @@ export function translateTask(data, translation) {
   data.originalPrompt = data.prompt;
   data.prompt = translation.prompt;
   data.title = translation.title;
-  data.rubric = translation.rubric;
   for (const dim of data.method.dimensions) {
     for (const metric of [dim, ...dim.subitems]) {
       metric.name = translation.metrics[metric.id];

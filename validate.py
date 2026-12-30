@@ -31,9 +31,12 @@ def unique(items):
 
 
 def check_video(path, data):
-    streams = json.loads(subprocess.check_output([
-        "ffprobe", "-v", "error", "-show_streams", "-of", "json", str(path)
-    ]))["streams"]
+    probe = json.loads(subprocess.check_output([
+        "ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(path)
+    ]))
+    comment = probe["format"].get("tags", {}).get("comment", "")
+    require(not comment.startswith("vid:"), f"{path} 含内部视频编号")
+    streams = probe["streams"]
     video = next(s for s in streams if s["codec_type"] == "video")
     audio = any(s["codec_type"] == "audio" for s in streams)
     settings = data["settings"]
@@ -70,10 +73,7 @@ def check_english(task, data, folder):
             require(en["metrics"].get(item["id"]), f'缺少英文评分项 {item["id"]}')
     for sample in data["samples"]:
         require(en["comments"].get(sample["id"]), f'缺少英文评语 {sample["id"]}')
-    rubric = en.get("rubric", [])
-    require(len(rubric) == len(data.get("rubric", [])) and all(
-        len(row) == 4 and all(row) for row in rubric
-    ), "英文评分参照不完整")
+    require("rubric" not in en and "rubric" not in data, "评分细则应留在私有数据仓库")
 
 
 def check_task(task, media, brands):
@@ -90,8 +90,10 @@ def check_task(task, media, brands):
     require(data["fps"] > 0 and data["frames"] > 1, "时间轴参数无效")
     samples = data["samples"]
     unique(samples)
+    private_fields = {"source", "model_id", "original_video", "original_sha256", "trimmed_video"}
     for sample in samples:
         require(sample.get("brand") in brands, f'{sample["name"]} 未配置品牌')
+        require(not private_fields.intersection(sample), f'{sample["name"]} 含内部归档字段')
         video = asset(folder, sample["video"])
         asset(folder, sample["poster"])
         if media:

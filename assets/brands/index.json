@@ -2,5 +2,11 @@
   "seedance": {
     "company": "ByteDance",
     "companyLogo": "bytedance.svg"
+  },
+  "happywan": {
+    "modelLogo": "happywan.svg"
+  },
+  "kling": {
+    "modelLogo": "kling.svg"
   }
 }

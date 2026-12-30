@@ -1,4 +1,4 @@
-import { t } from "./locale.js?v=4";
+import { t } from "./locale.js?v=5";
 import { $, icon, escape, modelLabel } from "./ui.js";
 
 export function createPairPlayer(data, rows, base) {
@@ -159,7 +159,7 @@ export function createPairPlayer(data, rows, base) {
     video.src = base + sample.video;
     video.poster = base + sample.poster;
     video.defaultPlaybackRate = video.playbackRate = Number(speed.value);
-    video.setAttribute("aria-label", sample.name + t(" 原片", " original clip"));
+    video.setAttribute("aria-label", sample.name + t(" 样片", " clip"));
     for (const other of tracks) {
       for (const option of other.select.options) {
         option.disabled = tracks.some((t) => t !== other && t.sample.id === option.value);

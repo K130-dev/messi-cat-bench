@@ -1,6 +1,6 @@
-import { createPairPlayer } from "./player.js?v=4";
+import { createPairPlayer } from "./player.js?v=5";
 
-import { english, language, t, translatePage, translateTask } from "./locale.js?v=4";
+import { english, language, t, translatePage, translateTask } from "./locale.js?v=5";
 import { $, icon, escape, modelLabel } from "./ui.js";
 
 async function read(path) {
@@ -61,6 +61,17 @@ function library(tasks, current) {
     };
 }
 
+function generationInfo(sample, data) {
+  const resolution = sample.settings?.resolution ?? data.settings.resolution;
+  const seed = sample.settings && "seed" in sample.settings
+    ? sample.seed_label ?? sample.settings.seed
+    : data.seed_label ?? data.settings.seed;
+  return [
+    resolution,
+    seed == null ? t("未指定种子", "No seed specified") : t("随机种子 ", "Seed ") + seed,
+  ].filter(Boolean).join(" · ");
+}
+
 function topic(task, data, base) {
   const { prompt, reference, settings, fps } = data;
   $("#topic").textContent = task.name;
@@ -75,20 +86,30 @@ function topic(task, data, base) {
       t("模型输入 · 参考图", "Reference image"),
       `<img class="original" alt="${t("本题使用的主体参考图", "Original image supplied to the models")}" src="${escape(base + reference)}">`,
     );
+  const resolutions = new Set(data.samples.map((s) => s.settings?.resolution ?? settings.resolution).filter(Boolean));
   const params = [
     ["clock", settings.duration + t(" 秒", " s")],
     ["phone", settings.ratio],
-    ["screen", settings.resolution],
+    ...(resolutions.size ? [["screen", [...resolutions].join(" / ")]] : []),
     ["frames", fps + " FPS"],
     ...(settings.generate_audio ? [["sound", t("有声", "Audio")]] : []),
   ];
   $("#specs").innerHTML = params.map(([id, name]) => `<span>${icon(id)}${escape(name)}</span>`).join("");
   $("#prompt").onclick = () => {
+    const groups = new Map();
+    for (const sample of data.samples) {
+      const info = sample.generation;
+      if (!groups.has(info)) groups.set(info, []);
+      groups.get(info).push(sample.name);
+    }
     detail(
       t("生成提示词", "Generation prompt"),
       `<p id="prompt-text">${escape(prompt)}</p>
       ${data.originalPrompt ? `<details><summary>Original Chinese prompt</summary><p lang="zh-CN" id="original-text">${escape(data.originalPrompt)}</p></details>` : ""}
-      <div class="prompt-footer">${t("随机种子", "Seed")} ${escape(data.seed_label ?? settings.seed)}<button id="copy">${icon("copy")}${t("复制提示词", "Copy original")}</button></div>`,
+      ${[...groups].map(([info, names]) => `
+        <p class="generation">${groups.size > 1 ? `<strong>${escape(names.join(t("、", ", ")))}</strong><br>` : ""}${escape(info)}</p>
+      `).join("")}
+      <div class="prompt-footer"><button id="copy">${icon("copy")}${t("复制提示词", "Copy original")}</button></div>`,
     );
     $("#copy").onclick = async (event) => {
       const button = event.currentTarget;
@@ -131,7 +152,8 @@ function scoreRows(method) {
 function breakdown(sample, rows) {
   detail(
     sample.name,
-    `<p class="comment">${escape(sample.comment)}</p><dl>${rows
+    `<p class="comment">${escape(sample.comment)}</p>
+    <p class="generation">${escape(sample.generation)}</p><dl>${rows
       .map(
         (row) =>
           `<div class="${row.sub ? "sub" : ""}"><dt>${escape(row.name)}</dt><dd>${row.get(sample)}</dd></div>`,
@@ -146,7 +168,7 @@ function attachClip(card, sample, base, fps) {
   const video = card.querySelector("video");
   const retry = card.querySelector(".retry");
 
-  // Load the original only on the first click. Native controls handle replays.
+  // Load the clip only on the first click. Native controls handle replays.
   poster.onclick = () => {
     pauseGallery(video);
     retry.hidden = true;
@@ -197,12 +219,12 @@ function gallery(data, base, rows) {
       <button class="card-head" aria-label="${name} ${sample.display_score} ${t("分，查看评分明细", "points, view score breakdown")}">
         <strong>${modelLabel(sample)}</strong><span class="score">${sample.display_score}${icon("down")}</span>
       </button>
-      <button class="poster" aria-label="${t("播放原片", "Play original clip")} ${name}">
+      <button class="poster" aria-label="${t("播放样片", "Play clip")} ${name}">
         <img loading="lazy" src="${escape(base + sample.poster)}" alt="">
         <span>${icon("play")}${length}</span>
         <span class="retry" role="alert" hidden>${t("加载失败，点击重试", "Couldn’t load clip. Tap to retry.")}</span>
       </button>
-      <video hidden controls playsinline preload="none" aria-label="${name} ${t("原片", "original clip")}"></video>`;
+      <video hidden controls playsinline preload="none" aria-label="${name} ${t("样片", "clip")}"></video>`;
     card.querySelector(".card-head").onclick = () => breakdown(sample, rows);
     attachClip(card, sample, base, data.fps);
     $("#cards").append(card);
@@ -315,13 +337,21 @@ function ranking(task, data, rows) {
   $("#csv").download = task.id + "-" + data.version + "-" + language + ".csv";
 }
 
-function renderScope(method) {
+function renderScope({ method, samples }) {
   $("#scope").innerHTML =
     icon("info") +
     t(
-      `每款模型生成 ${method.samples_per_model} 条样片，采用${method.blind ? "盲评" : "非盲评"}。满分 ${method.scale[1]} 分，成绩仅反映本组样片的表现。`,
-      `${method.samples_per_model} ${method.samples_per_model === 1 ? "clip" : "clips"} per model. ${method.blind ? "Reviewers did not know the model names." : "Reviewers knew the model names."} Scores are out of ${method.scale[1]} and apply only to these clips.`,
+      `每款模型评 ${method.samples_per_model} 条原片，采用${method.blind ? "盲评" : "非盲评"}。满分 ${method.scale[1]} 分，成绩仅反映本组表现。`,
+      `${method.samples_per_model} original ${method.samples_per_model === 1 ? "clip" : "clips"} per model. ${method.blind ? "Reviewers did not know the model names." : "Reviewers knew the model names."} Scores are out of ${method.scale[1]} and apply only to these clips.`,
     );
+  for (const sample of samples) {
+    if (!sample.display_edit) continue;
+    const { trim_start_frames: trim, hold_end_frames: hold } = sample.display_edit;
+    $("#scope").append(t(
+      `${sample.name} 播放版剪去开头 ${trim} 帧，末帧延长 ${hold} 帧，结尾补静音。`,
+      ` The web version of ${sample.name} skips the first ${trim} frames and holds the last frame for ${hold} extra frames with silence.`,
+    ));
+  }
 }
 
 async function init() {
@@ -344,13 +374,16 @@ async function init() {
     english && task.en ? read(base + "en.json") : null,
   ]);
   if (translation) translateTask(data, translation);
-  for (const sample of data.samples) sample.brandInfo = brands[sample.brand];
+  for (const sample of data.samples) {
+    sample.brandInfo = brands[sample.brand];
+    sample.generation = generationInfo(sample, data);
+  }
   data.samples.sort((a, b) => a.rank - b.rank);
   const rows = scoreRows(data.method);
   topic(task, data, base);
   gallery(data, base, rows);
   ranking(task, data, rows);
-  renderScope(data.method);
+  renderScope(data);
 
   function navigate() {
     pauseGallery();

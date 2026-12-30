@@ -331,6 +331,7 @@ h2 {
   letter-spacing: 0;
 }
 #specs {
+  flex-wrap: wrap;
   font-size: 13px;
   font-weight: 500;
   gap: 18px;
@@ -348,6 +349,11 @@ h2 {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
+}
+@media (min-width: 921px) {
+  #cards:has(> :nth-child(6):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 article {
   overflow: hidden;
@@ -624,8 +630,16 @@ dialog::backdrop {
   width: 100%;
   border-radius: 8px;
 }
+.generation {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.generation strong {
+  color: var(--ink);
+}
 .prompt-footer {
-  justify-content: space-between;
+  justify-content: flex-end;
   color: var(--muted);
   font-size: 13px;
   margin-top: 20px;
