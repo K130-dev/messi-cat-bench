@@ -341,8 +341,8 @@ function renderScope({ method, samples }) {
   $("#scope").innerHTML =
     icon("info") +
     t(
-      `每款模型评 ${method.samples_per_model} 条原片，采用${method.blind ? "盲评" : "非盲评"}。满分 ${method.scale[1]} 分，成绩仅反映本组表现。`,
-      `${method.samples_per_model} original ${method.samples_per_model === 1 ? "clip" : "clips"} per model. ${method.blind ? "Reviewers did not know the model names." : "Reviewers knew the model names."} Scores are out of ${method.scale[1]} and apply only to these clips.`,
+      `每款模型评 ${method.samples_per_model} 条样片，采用${method.blind ? "盲评" : "非盲评"}。满分 ${method.scale[1]} 分，成绩仅反映本组表现。`,
+      `${method.samples_per_model} ${method.samples_per_model === 1 ? "clip" : "clips"} per model. ${method.blind ? "Reviewers did not know the model names." : "Reviewers knew the model names."} Scores are out of ${method.scale[1]} and apply only to these clips.`,
     );
   for (const sample of samples) {
     if (!sample.display_edit) continue;

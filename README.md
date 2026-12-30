@@ -23,6 +23,6 @@
 
 Seedance 2.6 和 HappyWan 都做到了只露尾巴，为什么「物理合理性」相差 2 分？[到样片库点「两两对比」](https://k130-dev.github.io/messi-cat-bench/?task=cat-backpack&lang=zh#gallery)，留意第 2.5 至 4 秒，看看袋口如何受压、包身如何回弹。
 
-每款模型仅评一条原片，排名只反映本组表现。Kling 4.5 Preview 的网站播放版剪去了开头 4 帧参考照，末帧延长 4 帧。[查看完整排行榜、八维评分和评语 →](https://k130-dev.github.io/messi-cat-bench/?task=cat-backpack&lang=zh#ranking)
+每款模型仅评一条样片，排名只反映本组表现。[查看完整排行榜、八维评分和评语 →](https://k130-dev.github.io/messi-cat-bench/?task=cat-backpack&lang=zh#ranking)
 
 [![小猫钻书包样片库，点击到网站观看六款模型的样片](docs/gallery.jpg)](https://k130-dev.github.io/messi-cat-bench/?task=cat-backpack&lang=zh#gallery)
