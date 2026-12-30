@@ -1,4 +1,4 @@
-import { t } from "./locale.js";
+import { t } from "./locale.js?v=4";
 import { $, icon, escape, modelLabel } from "./ui.js";
 
 export function createPairPlayer(data, rows, base) {

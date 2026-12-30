@@ -1,6 +1,12 @@
 {
   "title": "Cat climbing into a yellow drawstring backpack",
   "prompt": "Keep the cat’s appearance and blue-and-white striped scarf identical to the reference image. The scene is a bright, empty room with a light gray floor and off-white walls. The cat stands on the left. A yellow drawstring backpack stands upright on the right, its opening facing up and naturally spread open. The cat climbs inside until only its tail is visible. Use a fixed camera and a single continuous shot. Keep the entire cat and backpack in frame throughout.",
+  "short_names": {
+    "visual": "Visuals",
+    "audio": "Audio",
+    "backpack": "Backpack accuracy",
+    "aesthetics": "Aesthetics"
+  },
   "metrics": {
     "subject": "Subject consistency",
     "objects": "Object fidelity",
@@ -10,10 +16,10 @@
     "action": "Action completion",
     "motion": "Motion quality",
     "physics": "Physical realism",
-    "visual": "Visual and technical quality",
+    "visual": "Cinematography and image quality",
     "aesthetics": "Cinematography",
     "image_quality": "Image quality",
-    "audio": "Sound and sync",
+    "audio": "Sound quality and synchronization",
     "sound_fit": "Sound quality and fit",
     "sync": "Audio timing"
   },

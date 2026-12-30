@@ -506,12 +506,6 @@ th button {
   font-size: inherit;
   font-weight: inherit;
 }
-#ranking thead button {
-  max-width: 6.5em;
-  white-space: normal;
-  text-wrap: balance;
-  gap: 2px;
-}
 #ranking th:nth-child(2) {
   text-align: left;
 }
@@ -524,10 +518,63 @@ th button {
   color: var(--blue);
   font-weight: 650;
 }
-@media (min-width: 1101px) {
-  #ranking label {
-    display: none;
+.sort-control {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid #d5dbe4;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 1px 2px #18294208;
+}
+#metric {
+  margin: 0 10px;
+  font-size: 14px;
+  font-weight: 550;
+  max-width: 16em;
+}
+#direction {
+  padding: 0 11px;
+  min-height: 37px;
+  border: 0;
+  border-left: 1px solid var(--line);
+  border-radius: 0 7px 7px 0;
+  box-shadow: none;
+}
+#direction svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+#direction.ascending svg,
+#ranking [aria-sort="ascending"] svg {
+  transform: scaleY(-1);
+}
+#ranking thead svg {
+  width: 14px;
+  height: 14px;
+}
+#ranking thead th:not([aria-sort]) svg {
+  color: #8795a9;
+}
+#ranking thead th {
+  padding: 0 4px;
+}
+#ranking thead button {
+  white-space: normal;
+  text-wrap: balance;
+  gap: 2px;
+  padding: 14px 0;
+  line-height: 1.45;
+  max-width: 7em;
+}
+@media (min-width: 1101px) and (max-width: 1200px) {
+  #ranking thead th {
+    font-size: 12px;
+    padding-inline: 3px;
   }
+}
+#ranking th:nth-child(2) {
+  padding-left: 10px;
 }
 details {
   border-top: 1px solid var(--line);
@@ -1037,6 +1084,20 @@ input {
     width: 100%;
     justify-content: space-between;
   }
+  .sort-control {
+    flex: 1;
+    min-width: 0;
+  }
+  #metric {
+    width: 100%;
+    min-width: 0;
+    margin: 0 6px;
+    font-size: 12px;
+  }
+  #direction {
+    min-height: 33px;
+    padding: 0 8px;
+  }
   #ranking table {
     font-size: 12px;
   }
@@ -1044,9 +1105,6 @@ input {
   #ranking td {
     padding: 14px 5px;
     white-space: normal;
-  }
-  #ranking thead button {
-    max-width: 5em;
   }
   #scope,
   footer {
@@ -1112,9 +1170,6 @@ input {
   white-space: normal;
   max-width: 8em;
   line-height: 1.35;
-}
-:lang(en) #ranking thead th {
-  padding: 14px 6px;
 }
 :lang(en) #ranking th:nth-child(2) button {
   white-space: nowrap;
@@ -1271,16 +1326,11 @@ input {
     white-space: normal;
     text-align: left;
   }
-  :lang(en) #ranking thead th {
-    padding: 12px 4px;
-  }
   :lang(en) .toolbar .actions button {
     font-size: 12px;
     padding-inline: 7px;
   }
-  :lang(en) #metric {
-    max-width: 42vw;
-  }
+
   :lang(en) footer {
     gap: 10px;
     font-size: 11px;
@@ -1321,6 +1371,18 @@ input {
   }
   :lang(en) .toolbar .actions {
     gap: 5px;
+  }
+  #ranking thead th {
+    font-size: 12px;
+    padding-inline: 2px;
+  }
+  :lang(en) #csv span {
+    display: none;
+  }
+  :lang(en) #csv svg {
+    display: block;
+    width: 18px;
+    height: 18px;
   }
   :lang(en) .toolbar .actions button {
     font-size: 11px;

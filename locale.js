@@ -36,7 +36,10 @@ export function translateTask(data, translation) {
   data.title = translation.title;
   data.rubric = translation.rubric;
   for (const dim of data.method.dimensions) {
-    for (const metric of [dim, ...dim.subitems]) metric.name = translation.metrics[metric.id];
+    for (const metric of [dim, ...dim.subitems]) {
+      metric.name = translation.metrics[metric.id];
+      metric.short_name = translation.short_names?.[metric.id];
+    }
   }
   for (const sample of data.samples) sample.comment = translation.comments[sample.id];
 }

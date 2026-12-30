@@ -10,8 +10,8 @@
     <title>Messi Cat Bench · AI 视频生成评测</title>
     <link rel="icon" href="assets/messi.svg" />
     <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="style.css?v=3" />
-    <script type="module" src="app.js?v=3"></script>
+    <link rel="stylesheet" href="style.css?v=4" />
+    <script type="module" src="app.js?v=4"></script>
   </head>
   <body>
     <header>
@@ -87,11 +87,13 @@
           <div class="toolbar">
             <h2><span data-en="Leaderboard">排行榜</span></h2>
             <div class="actions">
-              <label class="button"
-                ><svg><use href="assets/icons.svg#i-sort" /></svg
-                ><select id="metric" aria-label="排名依据" data-label="Rank by"></select
-              ></label>
-              <a class="button" id="csv" download
+              <div class="sort-control">
+                <select id="metric" aria-label="排名依据" data-label="Rank by"></select>
+                <button id="direction" type="button">
+                  <svg><use href="assets/icons.svg#i-sort" /></svg>
+                </button>
+              </div>
+              <a class="button" id="csv" aria-label="下载 CSV" data-label="Download CSV" download
                 ><svg><use href="assets/icons.svg#i-download" /></svg
                 ><span data-en="Download CSV">下载 CSV</span></a
               >
@@ -105,8 +107,8 @@
           </div>
           <p class="hint">
             <span
-              data-en="Select a metric to rank clips from highest to lowest. Tied scores share a rank. Select a model for details and commentary."
-              >选择评分项按分数从高到低排序，同分并列。点击模型名称可查看评分明细与评语。</span
+              data-en="Select a metric or subscore from the menu. Click the active column to reverse the order. Higher scores always rank first, with ties sharing a rank."
+              >下拉菜单可选主维度或小项。点击当前列标题可切换升降序。最高分始终排第 1，同分并列。</span
             >
           </p>
         </section>

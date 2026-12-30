@@ -1,6 +1,6 @@
-import { createPairPlayer } from "./player.js?v=3";
+import { createPairPlayer } from "./player.js?v=4";
 
-import { english, language, t, translatePage, translateTask } from "./locale.js";
+import { english, language, t, translatePage, translateTask } from "./locale.js?v=4";
 import { $, icon, escape, modelLabel } from "./ui.js";
 
 async function read(path) {
@@ -106,11 +106,20 @@ function topic(task, data, base) {
 
 function scoreRows(method) {
   return [
-    { name: t("综合评分", "Overall"), get: (sample) => sample.display_score },
+    { id: "overall", name: t("综合评分", "Overall"), get: (sample) => sample.display_score },
     ...method.dimensions.flatMap((dim) => [
-      { name: dim.name, weight: dim.weight, get: (sample) => sample.scores[dim.id] },
+      {
+        id: dim.id,
+        name: dim.name,
+        label: dim.short_name,
+        weight: dim.weight,
+        get: (sample) => sample.scores[dim.id],
+      },
       ...dim.subitems.map((item) => ({
+        id: dim.id + "." + item.id,
+        parent: dim.id,
         name: item.name,
+        label: item.short_name,
         weight: item.weight,
         sub: true,
         get: (sample) => sample.subscores[dim.id][item.id],
@@ -202,25 +211,68 @@ function gallery(data, base, rows) {
 
 function ranking(task, data, rows) {
   const { samples } = data;
-  const metrics = rows.filter((row) => !row.sub);
   const select = $("#metric");
-  metrics.forEach((row, i) => select.add(new Option(row.name, i)));
-  function render(index) {
-    select.selectedIndex = index;
-    const score = (sample) => Number(metrics[index].get(sample));
+  const direction = $("#direction");
+  const [overall, ...dimensions] = rows.filter((row) => !row.sub);
+  const option = (row) => new Option(row.label ?? row.name, row.id);
+  function addGroup(label, items) {
+    if (!items.length) return;
+    const group = document.createElement("optgroup");
+    group.label = label;
+    group.append(...items.map(option));
+    select.append(group);
+  }
+  select.add(option(overall));
+  addGroup(t("主维度", "Metrics"), dimensions);
+  for (const dim of dimensions) {
+    addGroup(
+      (dim.label ?? dim.name) + t(" · 小项", " · Subscores"),
+      rows.filter((row) => row.parent === dim.id),
+    );
+  }
+
+  let active = overall;
+  let ascending = false;
+
+  function render() {
+    select.value = active.id;
+    const reverseLabel = ascending
+      ? t("按分数从高到低排序", "Sort highest to lowest")
+      : t("按分数从低到高排序", "Sort lowest to highest");
+    direction.title = reverseLabel;
+    direction.setAttribute("aria-label", reverseLabel);
+    direction.classList.toggle("ascending", ascending);
+
+    // Ranks always measure performance, even when the lowest scores are shown first.
+    const score = (sample) => Number(active.get(sample));
     const sorted = [...samples].sort((a, b) => score(b) - score(a));
-    $("#ranking thead").innerHTML = `<tr><th>${t("排名", "Rank")}</th><th>${t("模型", "Model")}</th>${metrics
-      .map(
-        (row, i) =>
-          `<th ${i === index ? 'aria-sort="descending"' : ""}><button>${escape(row.name)}${i === index ? icon("down") : ""}</button></th>`,
-      )
-      .join("")}</tr>`;
+    const ranks = new Map();
+    sorted.forEach((sample, i) => {
+      if (!ranks.has(score(sample))) ranks.set(score(sample), i + 1);
+    });
+    if (ascending) sorted.sort((a, b) => score(a) - score(b));
+
+    // Show only the chosen subscore next to its parent so the eight metrics stay visible.
+    const columns = rows.filter((row) => !row.sub || row === active);
+    const order = ascending ? "ascending" : "descending";
+    $("#ranking thead").innerHTML =
+      `<tr><th scope="col">${t("排名", "Rank")}</th><th scope="col">${t("模型", "Model")}</th>${columns
+        .map((row) => {
+          const current = row === active;
+          const title = current ? reverseLabel : t("按此项降序排列", "Sort highest to lowest");
+          return `<th scope="col" ${current ? `aria-sort="${order}"` : ""}>
+          <button title="${escape(row.name)} · ${title}">
+            <span>${escape(row.label ?? row.name)}</span>
+            ${icon(current ? "down" : "sort-both")}
+          </button></th>`;
+        })
+        .join("")}</tr>`;
     $("#ranking tbody").innerHTML = sorted
       .map(
         (sample) =>
-          `<tr><td>${1 + sorted.findIndex((other) => score(other) === score(sample))}</td>
+          `<tr><td>${ranks.get(score(sample))}</td>
         <th scope="row"><button>${modelLabel(sample)}</button></th>
-        ${metrics.map((row, i) => `<td class="${i === index ? "selected" : ""}">${row.get(sample)}</td>`).join("")}</tr>`,
+        ${columns.map((row) => `<td class="${row === active ? "selected" : ""}">${row.get(sample)}</td>`).join("")}</tr>`,
       )
       .join("");
     document.querySelectorAll("#ranking tbody button").forEach((button, i) => {
@@ -228,13 +280,23 @@ function ranking(task, data, rows) {
     });
     document.querySelectorAll("#ranking thead button").forEach((button, i) => {
       button.onclick = () => {
-        render(i);
-        document.querySelectorAll("#ranking thead button")[i].focus({ preventScroll: true });
+        ascending = columns[i] === active && !ascending;
+        active = columns[i];
+        render();
+        $("#ranking [aria-sort] button").focus({ preventScroll: true });
       };
     });
   }
-  select.onchange = () => render(select.selectedIndex);
-  render(0);
+  select.onchange = () => {
+    active = rows.find((row) => row.id === select.value);
+    ascending = false;
+    render();
+  };
+  direction.onclick = () => {
+    ascending = !ascending;
+    render();
+  };
+  render();
 
   const records = [
     [t("评分项", "Metric"), t("权重或说明", "Weight or scale"), ...samples.map((s) => s.name)],
