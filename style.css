@@ -386,7 +386,8 @@ article {
 .card-head:hover {
   background: #f7faff;
 }
-.poster {
+.poster,
+#cards video {
   display: block;
   position: relative;
   width: 100%;
@@ -396,7 +397,8 @@ article {
   color: white;
   outline-offset: -4px;
 }
-.wide .poster {
+.wide .poster,
+#cards.wide video {
   aspect-ratio: 16/9;
 }
 .wide .poster img {
@@ -427,10 +429,15 @@ article {
   width: 19px;
   height: 19px;
 }
-.poster svg:last-child {
-  margin-left: auto;
-  width: 21px;
-  height: 21px;
+#cards video {
+  background: #10151e;
+  object-fit: contain;
+}
+.poster .retry {
+  inset: 0;
+  justify-content: center;
+  padding: 10px;
+  background: #10151eb3;
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .poster:hover img {
@@ -638,7 +645,7 @@ dl .sub {
   border: 0;
 }
 #viewer {
-  width: min(94%, calc(42px + max(460px, (62dvh * var(--ratio) + 6px) * var(--columns))));
+  width: min(94%, calc(42px + max(460px, (62dvh * var(--ratio) + 6px) * 2)));
   max-width: 1400px;
   padding: 18px 22px;
 }
@@ -655,7 +662,7 @@ dl .sub {
 }
 #stage {
   display: grid;
-  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 .track-head {
@@ -701,7 +708,7 @@ dl .sub {
   font-size: 13px;
   pointer-events: none;
 }
-video {
+#stage video {
   display: block;
   cursor: pointer;
   border-radius: 9px;
@@ -1013,7 +1020,8 @@ input {
     width: 100%;
     justify-content: space-between;
   }
-  .poster {
+  .poster,
+  #cards video {
     aspect-ratio: 9/14;
   }
   .poster span {
@@ -1021,8 +1029,7 @@ input {
     gap: 5px;
     font-size: 11px;
   }
-  .poster svg,
-  .poster svg:last-child {
+  .poster svg {
     width: 15px;
     height: 15px;
   }

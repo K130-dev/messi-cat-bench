@@ -1,7 +1,7 @@
 import { t } from "./locale.js";
 import { $, icon, escape, modelLabel } from "./ui.js";
 
-export function createPlayer(data, rows, base) {
+export function createPairPlayer(data, rows, base) {
   const { fps, frames, settings, samples } = data;
   const dialog = $("#viewer");
   const stage = $("#stage");
@@ -109,12 +109,7 @@ export function createPlayer(data, rows, base) {
       }
     }
     setPlaying(true);
-    if (tracks.length > 1) startTogether();
-    else {
-      // Start single clips in the click handler so mobile browsers allow audio.
-      start(tracks[0].video);
-      follow();
-    }
+    startTogether();
   }
 
   function step(position) {
@@ -143,9 +138,7 @@ export function createPlayer(data, rows, base) {
             .map((v) => `<td class="${+v === max && max > Math.min(...values) ? "selected" : ""}">${v}</td>`)
             .join("")}</tr>`;
         })
-        .join(
-          "",
-        )}</tbody></table>${tracks.length === 1 ? `<p class="comment">${escape(tracks[0].sample.comment)}</p>` : ""}`;
+        .join("")}</tbody></table>`;
   }
 
   function showScores(enabled) {
@@ -174,12 +167,12 @@ export function createPlayer(data, rows, base) {
     }
   }
 
-  function makeTrack(sample, pair) {
+  function makeTrack(sample) {
     const panel = document.createElement("div");
     panel.innerHTML = `<div class="track-head">
       <div class="track-name">
-        <strong></strong>${pair ? icon("down") : ""}
-        <select aria-label="${tracks.length ? t("右侧模型", "Right model") : t("左侧模型", "Left model")}" ${pair ? "" : "hidden"}></select>
+        <strong></strong>${icon("down")}
+        <select aria-label="${tracks.length ? t("右侧模型", "Right model") : t("左侧模型", "Left model")}"></select>
       </div>
       <button class="icon" ${settings.generate_audio ? "" : "hidden"}></button>
       </div><video preload="auto" playsinline muted></video>`;
@@ -187,21 +180,19 @@ export function createPlayer(data, rows, base) {
     const audio = panel.querySelector("button");
     const video = panel.querySelector("video");
     const track = { sample, audio, select, video, label: panel.querySelector("strong") };
-    if (pair) {
-      for (const model of samples) select.add(new Option(model.name, model.id));
-      select.value = sample.id;
-      select.onchange = () => {
-        const resume = playing;
-        pause();
-        load(
-          track,
-          samples.find((s) => s.id === select.value),
-        );
-        sound(tracks.find((t) => !t.video.muted));
-        move(frame);
-        if (resume) play();
-      };
-    }
+    for (const model of samples) select.add(new Option(model.name, model.id));
+    select.value = sample.id;
+    select.onchange = () => {
+      const resume = playing;
+      pause();
+      load(
+        track,
+        samples.find((s) => s.id === select.value),
+      );
+      sound(tracks.find((t) => !t.video.muted));
+      move(frame);
+      if (resume) play();
+    };
     audio.onclick = () => sound(video.muted ? track : null);
     video.onclick = toggle.onclick;
     video.onerror = () => {
@@ -241,20 +232,17 @@ export function createPlayer(data, rows, base) {
     stage.replaceChildren();
   };
 
-  return (first, second) => {
-    const pair = Boolean(second);
-    $("#player-title").textContent = pair ? t("两两对比", "Compare two") : t("样片播放", "Sample");
-    dialog.style.setProperty("--columns", pair ? 2 : 1);
+  return () => {
+    $("#player-title").textContent = t("两两对比", "Compare two");
     dialog.style.setProperty("--ratio", w / h);
     speed.value = "1";
     loop.setAttribute("aria-pressed", "false");
     $("#error").hidden = true;
-    makeTrack(first, pair);
-    if (pair) makeTrack(second, true);
-    sound(settings.generate_audio && !pair ? tracks[0] : null);
+    makeTrack(samples[0]);
+    makeTrack(samples[1]);
+    sound(null);
     frame = 0;
     showScores(false);
     dialog.showModal();
-    if (!pair) play();
   };
 }

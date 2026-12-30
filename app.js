@@ -1,4 +1,4 @@
-import { createPlayer } from "./player.js?v=2";
+import { createPairPlayer } from "./player.js?v=3";
 
 import { english, language, t, translatePage, translateTask } from "./locale.js";
 import { $, icon, escape, modelLabel } from "./ui.js";
@@ -24,7 +24,14 @@ for (const dialog of document.querySelectorAll("dialog")) {
   });
 }
 
+function pauseGallery(except) {
+  for (const video of document.querySelectorAll("#cards video")) {
+    if (video !== except) video.pause();
+  }
+}
+
 function detail(title, html, sample) {
+  pauseGallery();
   $("#detail-title").innerHTML = sample ? modelLabel(sample) : escape(title);
   $("#content").innerHTML = html;
   $("#detail").showModal();
@@ -125,14 +132,53 @@ function breakdown(sample, rows) {
   );
 }
 
+function attachClip(card, sample, base, fps) {
+  const poster = card.querySelector(".poster");
+  const video = card.querySelector("video");
+  const retry = card.querySelector(".retry");
+
+  // Load the original only on the first click. Native controls handle replays.
+  poster.onclick = () => {
+    pauseGallery(video);
+    retry.hidden = true;
+    poster.hidden = true;
+    video.hidden = false;
+    video.src = base + sample.video;
+    video.focus({ preventScroll: true });
+    video.play().catch(() => {
+      // If autoplay is blocked, the native play button is still available.
+    });
+  };
+  video.onplay = () => {
+    if (video.paused) return;
+    if ($("#gallery").hidden || $("dialog[open]")) video.pause();
+    else pauseGallery(video);
+  };
+  video.onerror = () => {
+    video.hidden = true;
+    poster.hidden = false;
+    retry.hidden = false;
+  };
+  video.onkeydown = (event) => {
+    if (!["ArrowLeft", "ArrowRight"].includes(event.key) || !video.readyState) return;
+    event.preventDefault();
+    video.pause();
+    const frame = Math.floor(video.currentTime * fps) + (event.key === "ArrowRight" ? 1 : -1);
+    video.currentTime = Math.max(0, Math.min(video.duration, (frame + 0.25) / fps));
+  };
+}
+
 function gallery(data, base, rows) {
   const { samples, settings } = data;
-  const show = createPlayer(data, rows, base);
+  const showPair = createPairPlayer(data, rows, base);
   const [width, height] = settings.ratio.split(":").map(Number);
   $("#cards").classList.toggle("wide", width >= height);
   $("#count").textContent = samples.length;
   $("#pair").hidden = samples.length < 2;
-  $("#pair").onclick = () => show(samples[0], samples[1]);
+  $("#pair").onclick = () => {
+    pauseGallery();
+    showPair();
+  };
   for (const sample of samples) {
     const name = escape(sample.name);
     const card = document.createElement("article");
@@ -144,10 +190,12 @@ function gallery(data, base, rows) {
       </button>
       <button class="poster" aria-label="${t("播放原片", "Play original clip")} ${name}">
         <img loading="lazy" src="${escape(base + sample.poster)}" alt="">
-        <span>${icon("play")}${length}${icon("expand")}</span>
-      </button>`;
+        <span>${icon("play")}${length}</span>
+        <span class="retry" role="alert" hidden>${t("加载失败，点击重试", "Couldn’t load clip. Tap to retry.")}</span>
+      </button>
+      <video hidden controls playsinline preload="none" aria-label="${name} ${t("原片", "original clip")}"></video>`;
     card.querySelector(".card-head").onclick = () => breakdown(sample, rows);
-    card.querySelector(".poster").onclick = () => show(sample);
+    attachClip(card, sample, base, data.fps);
     $("#cards").append(card);
   }
 }
@@ -243,6 +291,7 @@ async function init() {
   renderScope(data.method);
 
   function navigate() {
+    pauseGallery();
     document.querySelectorAll("dialog[open]").forEach((dialog) => dialog.close());
     const hash = location.hash === "#ranking" ? "#ranking" : "#gallery";
     document.querySelectorAll(".views section").forEach((view) => (view.hidden = view !== $(hash)));
