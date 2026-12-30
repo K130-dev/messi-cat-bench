@@ -10,8 +10,8 @@
     <title>Messi Cat Bench · AI 视频生成评测</title>
     <link rel="icon" href="assets/messi.svg" />
     <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="style.css?v=5" />
-    <script type="module" src="app.js?v=5"></script>
+    <link rel="stylesheet" href="style.css?v=6" />
+    <script type="module" src="app.js?v=6"></script>
   </head>
   <body>
     <header>
@@ -83,9 +83,9 @@
           </div>
           <div id="cards"></div>
         </section>
-        <section id="ranking" hidden>
+        <section id="ranking" aria-label="排行榜" data-label="Leaderboard" hidden>
           <div class="toolbar">
-            <h2><span data-en="Leaderboard">排行榜</span></h2>
+            <div id="boards" role="group" aria-label="选择榜单" data-label="Choose leaderboard"></div>
             <div class="actions">
               <div class="sort-control">
                 <select id="metric" aria-label="排名依据" data-label="Rank by"></select>
@@ -105,12 +105,7 @@
               <tbody></tbody>
             </table>
           </div>
-          <p class="hint">
-            <span
-              data-en="Select a metric or subscore from the menu. Click the active column to reverse the order. Higher scores always rank first, with ties sharing a rank."
-              >下拉菜单可选主维度或小项。点击当前列标题可切换升降序。最高分始终排第 1，同分并列。</span
-            >
-          </p>
+          <p class="hint"></p>
         </section>
         <p id="scope"></p>
       </div>

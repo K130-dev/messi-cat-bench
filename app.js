@@ -2,9 +2,10 @@ import { createPairPlayer } from "./player.js?v=5";
 
 import { english, language, t, translatePage, translateTask } from "./locale.js?v=5";
 import { $, icon, escape, modelLabel } from "./ui.js";
+import { buildLeaderboard, displayScore } from "./scores.js";
 
 async function read(path) {
-  const response = await fetch(path);
+  const response = await fetch(path, { cache: "no-cache" });
   if (!response.ok) throw Error(path);
   return response.json();
 }
@@ -38,14 +39,18 @@ function detail(title, html, sample) {
   $("#detail").scrollTop = 0;
 }
 
+function taskUrl(task, view) {
+  return `?task=${encodeURIComponent(task.id)}&lang=${language}#${view}`;
+}
+
 function library(tasks, current) {
-  const view = location.hash === "#ranking" ? "#ranking" : "#gallery";
+  const view = ["#ranking", "#task-ranking"].includes(location.hash) ? "task-ranking" : "gallery";
   detail(
     t("题目库", "Tasks"),
     tasks
       .map(
         (task) => `
-    <a class="task" href="?task=${encodeURIComponent(task.id)}&amp;lang=${language}${view}" ${task === current ? 'aria-current="true"' : ""}>
+    <a class="task" href="${escape(taskUrl(task, view))}" ${task === current ? 'aria-current="true"' : ""}>
       <img loading="lazy" src="${task.art ? `tasks/${escape(task.id)}/${escape(task.art)}` : "assets/messi.svg"}" alt="">
       <span><small>${t("题目", "Task")} ${escape(task.number)}</small><strong>${escape(task.name)}</strong></span>
       ${task === current ? icon("check") : ""}
@@ -74,9 +79,6 @@ function generationInfo(sample, data) {
 
 function topic(task, data, base) {
   const { prompt, reference, settings, fps } = data;
-  $("#topic").textContent = task.name;
-  $("#number").textContent = t("题目 ", "Task ") + task.number;
-  $("#description").textContent = task.description;
   $("#version").textContent = data.version;
   $("#art").src = task.art ? base + task.art : "assets/messi.svg";
   $("#art").classList.toggle("generic", !task.art);
@@ -127,14 +129,22 @@ function topic(task, data, base) {
 
 function scoreRows(method) {
   return [
-    { id: "overall", name: t("综合评分", "Overall"), get: (sample) => sample.display_score },
+    {
+      id: "overall",
+      name: t("综合评分", "Overall"),
+      get: (sample) => sample.display_score,
+      value: (sample) => sample.mean,
+    },
     ...method.dimensions.flatMap((dim) => [
       {
         id: dim.id,
         name: dim.name,
         label: dim.short_name,
         weight: dim.weight,
-        get: (sample) => sample.scores[dim.id],
+        get: (sample) => sample.results
+          ? displayScore(sample.scores[dim.id], method.decimals)
+          : sample.scores[dim.id],
+        value: (sample) => sample.scores[dim.id],
       },
       ...dim.subitems.map((item) => ({
         id: dim.id + "." + item.id,
@@ -150,6 +160,29 @@ function scoreRows(method) {
 }
 
 function breakdown(sample, rows) {
+  if (sample.results) {
+    const results = [...sample.results];
+    detail(
+      sample.name,
+      `<div class="table-scroll"><table class="results">
+        <thead><tr><th scope="col">${t("评分项", "Metric")}</th>
+          <th scope="col">${t("总榜", "All tasks")}</th>
+          ${results.map(([task]) => `<th scope="col">${escape(task.name)}</th>`).join("")}
+        </tr></thead>
+        <tbody>${rows.map((row) => `<tr>
+          <th scope="row">${escape(row.name)}</th><td class="selected">${row.get(sample)}</td>
+          ${results.map(([, clip]) => `<td>${row.get(clip)}</td>`).join("")}
+        </tr>`).join("")}</tbody>
+      </table></div>
+      ${results.map(([task, clip]) => `<details>
+        <summary>${escape(task.name)} · ${t("评语", "Review")}</summary>
+        <p>${escape(clip.comment)}</p>
+        <a href="${escape(taskUrl(task, "gallery"))}">${t("查看样片", "View clips")} →</a>
+      </details>`).join("")}`,
+      sample,
+    );
+    return;
+  }
   detail(
     sample.name,
     `<p class="comment">${escape(sample.comment)}</p>
@@ -204,6 +237,7 @@ function gallery(data, base, rows) {
   const showPair = createPairPlayer(data, rows, base);
   const [width, height] = settings.ratio.split(":").map(Number);
   $("#cards").classList.toggle("wide", width >= height);
+  if (data.poster_position) $("#cards").style.setProperty("--poster-position", data.poster_position);
   $("#count").textContent = samples.length;
   $("#pair").hidden = samples.length < 2;
   $("#pair").onclick = () => {
@@ -232,8 +266,12 @@ function gallery(data, base, rows) {
 }
 
 function ranking(task, data, rows) {
-  const { samples } = data;
+  const { samples, tasks } = data;
   const select = $("#metric");
+  select.replaceChildren();
+  $("#ranking .hint").textContent = tasks
+    ? t("点击模型名查看各题得分和评语。按未舍入的分数排名，同分并列。", "Select a model to see its scores and reviews by task. Ranks use unrounded scores, with ties sharing a rank.")
+    : t("可按主维度或小项排序。点击模型名查看评语和明细，同分并列。", "Sort by a metric or subscore. Select a model for its review and scores. Ties share a rank.");
   const direction = $("#direction");
   const [overall, ...dimensions] = rows.filter((row) => !row.sub);
   const option = (row) => new Option(row.label ?? row.name, row.id);
@@ -266,7 +304,7 @@ function ranking(task, data, rows) {
     direction.classList.toggle("ascending", ascending);
 
     // Ranks always measure performance, even when the lowest scores are shown first.
-    const score = (sample) => Number(active.get(sample));
+    const score = active.value ?? active.get;
     const sorted = [...samples].sort((a, b) => score(b) - score(a));
     const ranks = new Map();
     sorted.forEach((sample, i) => {
@@ -293,7 +331,7 @@ function ranking(task, data, rows) {
       .map(
         (sample) =>
           `<tr><td>${ranks.get(score(sample))}</td>
-        <th scope="row"><button>${modelLabel(sample)}</button></th>
+        <th scope="row"><button>${modelLabel(sample)}${tasks && sample.results.size < tasks.length ? ` <small>(${sample.results.size}/${tasks.length})</small>` : ""}</button></th>
         ${columns.map((row) => `<td class="${row === active ? "selected" : ""}">${row.get(sample)}</td>`).join("")}</tr>`,
       )
       .join("");
@@ -330,11 +368,21 @@ function ranking(task, data, rows) {
       ...samples.map(row.get),
     ]),
   ];
+  if (tasks) {
+    for (const item of tasks) {
+      records.push([
+        item.name, t("单题综合评分", "Task score"),
+        ...samples.map((s) => s.results.get(item)?.display_score ?? ""),
+      ]);
+    }
+  }
   const csv = records
     .map((record) => record.map((value) => '"' + String(value).replaceAll('"', '""') + '"').join(","))
     .join("\r\n");
-  $("#csv").href = URL.createObjectURL(new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" }));
-  $("#csv").download = task.id + "-" + data.version + "-" + language + ".csv";
+  const download = $("#csv");
+  if (download.href) URL.revokeObjectURL(download.href);
+  download.href = URL.createObjectURL(new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" }));
+  download.download = (tasks ? "all-tasks" : task.id + "-" + data.version) + "-" + language + ".csv";
 }
 
 function renderScope({ method, samples }) {
@@ -354,20 +402,7 @@ function renderScope({ method, samples }) {
   }
 }
 
-async function init() {
-  translatePage();
-  const [tasks, brands] = await Promise.all([read("tasks/index.json"), read("assets/brands/index.json")]);
-  if (english) for (const task of tasks) Object.assign(task, task.en);
-  const id = new URLSearchParams(location.search).get("task");
-  const task = id ? tasks.find((item) => item.id === id) : tasks[0];
-  $("#library").onclick = () => library(tasks, task);
-  if (!task) {
-    $("#loading").textContent = t(
-      "该题目未收录，请从题目库中选择。",
-      "This task is unavailable. Choose another from Tasks.",
-    );
-    return;
-  }
+async function loadTask(task, brands) {
   const base = `tasks/${task.id}/`;
   const [data, translation] = await Promise.all([
     read(base + "benchmark.json"),
@@ -375,39 +410,104 @@ async function init() {
   ]);
   if (translation) translateTask(data, translation);
   for (const sample of data.samples) {
+    const values = Object.values(sample.scores);
+    sample.mean = values.reduce((sum, value) => sum + value, 0) / values.length;
     sample.brandInfo = brands[sample.brand];
     sample.generation = generationInfo(sample, data);
   }
   data.samples.sort((a, b) => a.rank - b.rank);
+  task.data = data;
+}
+
+function renderBoards(tasks, current) {
+  const links = [null, ...tasks].map((task) => {
+    const link = document.createElement("a");
+    link.textContent = task ? task.name : t("总榜", "All tasks");
+    link.href = task ? taskUrl(task, "task-ranking") : "#ranking";
+    if (task === current) link.setAttribute("aria-current", "page");
+    return link;
+  });
+  $("#boards").replaceChildren(...links);
+}
+
+async function init() {
+  translatePage();
+  const [tasks, brands] = await Promise.all([read("tasks/index.json"), read("assets/brands/index.json")]);
+  if (english) for (const task of tasks) Object.assign(task, task.en);
+  const id = new URLSearchParams(location.search).get("task");
+  const task = id ? tasks.find((item) => item.id === id) : tasks[0];
+  $("#library").onclick = () => library(tasks, location.hash === "#ranking" ? null : task);
+  if (!task) {
+    $("#loading").textContent = t(
+      "该题目未收录，请从题目库中选择。",
+      "This task is unavailable. Choose another from Tasks.",
+    );
+    return;
+  }
+  await loadTask(task, brands);
+  const { data } = task;
+  const base = `tasks/${task.id}/`;
   const rows = scoreRows(data.method);
   topic(task, data, base);
   gallery(data, base, rows);
-  ranking(task, data, rows);
   renderScope(data);
 
-  function navigate() {
+  let board;
+  async function navigate() {
     pauseGallery();
     document.querySelectorAll("dialog[open]").forEach((dialog) => dialog.close());
-    const hash = location.hash === "#ranking" ? "#ranking" : "#gallery";
-    document.querySelectorAll(".views section").forEach((view) => (view.hidden = view !== $(hash)));
+    const all = location.hash === "#ranking";
+    const showRanking = all || location.hash === "#task-ranking";
+    // The gallery and the single-task board need only the current task.
+    if (all && !board) {
+      $("main").hidden = true;
+      $("#loading").hidden = false;
+      try {
+        await Promise.all(tasks.filter((item) => !item.data).map((item) => loadTask(item, brands)));
+        board = buildLeaderboard(tasks);
+      } catch (error) {
+        if (location.hash === "#ranking") showError(error);
+        return;
+      }
+      if (location.hash !== "#ranking") return;
+    }
+    $("#loading").hidden = true;
+    $("main").hidden = false;
+    $("#gallery").hidden = showRanking;
+    $("#ranking").hidden = !showRanking;
+    $("#scope").hidden = $("#version").hidden = $(".intro .actions").hidden = all;
+    $("#topic").textContent = all ? t("模型总榜", "Leaderboard") : task.name;
+    $("#number").textContent = all
+      ? t(`${tasks.length} 道题目 · ${board.samples.length} 款模型`, `${tasks.length} tasks · ${board.samples.length} models`)
+      : t("题目 ", "Task ") + task.number;
+    $("#description").textContent = all
+      ? t(
+          "每个维度先跨题求平均，再对八个维度取平均，满分 5 分。",
+          "Each metric is averaged across the tasks a model completed. The eight averages carry equal weight in its score out of 5.",
+        )
+      : task.description;
+    if (showRanking) {
+      renderBoards(tasks, all ? null : task);
+      ranking(task, all ? board : data, all ? scoreRows(board.method) : rows);
+    }
     for (const link of document.querySelectorAll("nav a")) {
-      if (link.hash === hash) {
+      if (link.hash === (showRanking ? "#ranking" : "#gallery")) {
         link.setAttribute("aria-current", "page");
-        document.title = `${task.name} · ${link.textContent} | Messi Cat Bench`;
+        document.title = (all ? $("#topic").textContent : `${task.name} · ${link.textContent}`) + " | Messi Cat Bench";
       } else link.removeAttribute("aria-current");
     }
     window.scrollTo(0, 0);
   }
   window.addEventListener("hashchange", navigate);
-  $("#loading").hidden = true;
-  $("main").hidden = false;
-  navigate();
+  await navigate();
 }
 
-init().catch((error) => {
+function showError(error) {
   console.error(error);
   $("#loading").textContent = t(
     "评测数据加载失败，请刷新重试。",
     "Could not load the benchmark. Refresh to try again.",
   );
-});
+}
+
+init().catch(showError);

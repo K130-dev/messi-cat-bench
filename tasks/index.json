@@ -1,5 +1,16 @@
 [
   {
+    "id": "cat-football",
+    "number": "003",
+    "name": "小猫扑球",
+    "description": "小猫从沙发上跃起，短叫一声，扑向飞来的迷你足球，却扑了个空。",
+    "art": "hero.webp",
+    "en": {
+      "name": "Cat vs. Soccer Ball",
+      "description": "The cat leaps from the sofa with a short meow and takes a swipe at a flying mini soccer ball, but misses."
+    }
+  },
+  {
     "id": "cat-backpack",
     "number": "002",
     "name": "小猫钻书包",

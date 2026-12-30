@@ -76,7 +76,7 @@ def check_english(task, data, folder):
     require("rubric" not in en and "rubric" not in data, "评分细则应留在私有数据仓库")
 
 
-def check_task(task, media, brands):
+def check_task(task, media, brands, models):
     require(re.fullmatch(r"[a-z0-9-]+", task["id"]), "题目 ID 只能使用小写字母、数字和连字符")
     folder = ROOT / task["id"]
     data = read(asset(folder, "benchmark.json"))
@@ -87,23 +87,34 @@ def check_task(task, media, brands):
         asset(folder, data["reference"])
     method = data["method"]
     require(method["rounding"] == "ROUND_HALF_UP", "请确认舍入方式与网站说明一致")
+    require(method["scale"] == [1, 5] and method["decimals"] == 2, "总榜使用五分制，保留两位小数")
+    dimensions = method["dimensions"]
+    require(len(dimensions) == 8 and all(d["weight"] == Decimal("0.125") for d in dimensions),
+            "总榜要求八个主维度等权")
     require(data["fps"] > 0 and data["frames"] > 1, "时间轴参数无效")
     samples = data["samples"]
     unique(samples)
+    means = {}
     private_fields = {"source", "model_id", "original_video", "original_sha256", "trimmed_video"}
     for sample in samples:
         require(sample.get("brand") in brands, f'{sample["name"]} 未配置品牌')
+        identity = (sample["brand"], sample["name"])
+        require(models.setdefault(sample["id"], identity) == identity,
+                f'模型 ID {sample["id"]} 在不同题目中的品牌或名称不一致')
         require(not private_fields.intersection(sample), f'{sample["name"]} 含内部归档字段')
         video = asset(folder, sample["video"])
         asset(folder, sample["poster"])
         if media:
             check_video(video, data)
-        score = weighted(method["dimensions"], sample["scores"], sample.get("subscores", {}), method["scale"])
+        score = weighted(dimensions, sample["scores"], sample.get("subscores", {}), method["scale"])
+        means[sample["id"]] = score
         display = score.quantize(Decimal(1).scaleb(-method["decimals"]), rounding=ROUND_HALF_UP)
         require(str(display) == sample["display_score"], f'{sample["name"]} 总分应为 {display}')
-        rank = 1 + sum(Decimal(s["display_score"]) > display for s in samples)
+    for sample in samples:
+        rank = 1 + sum(value > means[sample["id"]] for value in means.values())
         require(rank == sample["rank"], f'{sample["name"]} 排名应为 {rank}')
     print(f'{task["number"]} {task["name"]} {data["version"]} · {len(samples)} 条样片通过校验')
+    return {dim["id"] for dim in dimensions}
 
 
 if __name__ == "__main__":
@@ -119,5 +130,8 @@ if __name__ == "__main__":
         for field in ("modelLogo", "companyLogo"):
             if brand.get(field):
                 asset(logos, brand[field])
-    for task in tasks:
-        check_task(task, args.media, brands)
+    models = {}
+    common = check_task(tasks[0], args.media, brands, models)
+    for task in tasks[1:]:
+        require(check_task(task, args.media, brands, models) == common,
+                f'{task["name"]} 的八个主维度 ID 与其他题目不一致')

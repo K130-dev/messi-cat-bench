@@ -136,7 +136,7 @@
         }
       },
       "display_score": "4.63",
-      "comment": "斜向机位和侧光强化了空间感，毛发和围巾的局部细节略弱。抽绳连接到底角，约 2.5 至 4 秒袋口受压、包身起褶又回弹，最后只露尾巴。环境声与布料摩擦声清晰，强弱随动作变化。",
+      "comment": "约 2.4 秒前沿随身体下压，3.1 秒后腿蹬起，包身起褶后回弹。约 4 秒起只见尾巴。抽绳走向、布料受力和声音最容易相互核对。",
       "poster": "posters/2.6.webp",
       "brand": "seedance",
       "settings": {
@@ -153,12 +153,12 @@
       "scores": {
         "subject": 5,
         "objects": 4.0,
-        "scene_camera": 4,
+        "scene_camera": 3,
         "action": 5,
-        "motion": 4,
+        "motion": 5,
         "physics": 3,
         "visual": 4.5,
-        "audio": 4.0
+        "audio": 4.5
       },
       "subscores": {
         "objects": {
@@ -171,11 +171,11 @@
         },
         "audio": {
           "sound_fit": 4,
-          "sync": 4
+          "sync": 5
         }
       },
-      "display_score": "4.19",
-      "comment": "约 2 秒前爪搭上袋沿，3.2 秒后腿蹬地，约 4.7 秒只露尾巴。猫的花纹和围巾徽章清楚，入袋时能听到碰撞声。开头猫的后身出画，包的粗绳更像提手，双肩背带不清楚。猫落进去时袋身形变较小。",
+      "display_score": "4.25",
+      "comment": "前爪搭沿、后腿蹬起、身体沉入连贯，约 4.63 秒只露尾巴。包前的粗绳更像提手，猫落入时袋身承重变化偏小。",
       "poster": "posters/happywan.webp",
       "brand": "happywan",
       "settings": {
@@ -185,18 +185,18 @@
     },
     {
       "rank": 3,
-      "id": "2.5-flash",
-      "name": "Seedance 2.5 Flash",
-      "video": "originals/2.5-flash.mp4",
+      "id": "2.5",
+      "name": "Seedance 2.5",
+      "video": "originals/2.5.mp4",
       "scores": {
         "subject": 5,
         "objects": 4.0,
-        "scene_camera": 3,
+        "scene_camera": 2,
         "action": 5,
-        "motion": 4,
+        "motion": 5,
         "physics": 3,
-        "visual": 4.5,
-        "audio": 3.5
+        "visual": 4.0,
+        "audio": 4.5
       },
       "subscores": {
         "objects": {
@@ -205,16 +205,16 @@
         },
         "visual": {
           "aesthetics": 4,
-          "image_quality": 5
+          "image_quality": 4
         },
         "audio": {
-          "sound_fit": 3,
-          "sync": 4
+          "sound_fit": 4,
+          "sync": 5
         }
       },
-      "display_score": "4.00",
-      "comment": "脸型、虎斑和围巾细节接近参考，开头猫的后半身被裁切。包口有收拢特征，但宽肩带更像普通背包。结尾只露尾巴，包身承重变化偏小。轻快配乐下仍能听到后段摩擦声。",
-      "poster": "posters/2.5-flash.webp",
+      "display_score": "4.06",
+      "comment": "圆脸、围巾和环尾接近参考。约 4.21 秒起只露尾巴。黄色袋口有抽绳，但包横放、双肩背负结构无法确认，近景持续截掉猫和包。",
+      "poster": "posters/2.5.webp",
       "brand": "seedance",
       "settings": {
         "resolution": "720p",
@@ -229,18 +229,18 @@
       "video": "originals/2.0.mp4",
       "scores": {
         "subject": 4,
-        "objects": 4.0,
-        "scene_camera": 4,
+        "objects": 4.5,
+        "scene_camera": 3,
         "action": 4,
-        "motion": 4,
+        "motion": 5,
         "physics": 4,
         "visual": 3.5,
-        "audio": 3.0
+        "audio": 3.5
       },
       "subscores": {
         "objects": {
           "scarf": 4,
-          "backpack": 4
+          "backpack": 5
         },
         "visual": {
           "aesthetics": 3,
@@ -248,11 +248,11 @@
         },
         "audio": {
           "sound_fit": 3,
-          "sync": 3
+          "sync": 4
         }
       },
-      "display_score": "3.81",
-      "comment": "景别较宽，包口的绳孔清楚，背带和束口结构相互独立。猫略显瘦长，终帧还露出一小截背。包身有一定形变。光影较平，配乐突出，动作声不够清楚。",
+      "display_score": "3.94",
+      "comment": "袋口有抽绳和绳孔，两侧背带可辨。后脚入袋后袋身折起，末帧尾巴旁仍露一小段弧形背缘，动作完成度为 4 分。",
       "poster": "posters/2.0.webp",
       "brand": "seedance",
       "settings": {
@@ -271,10 +271,10 @@
         "objects": 4.0,
         "scene_camera": 3,
         "action": 5,
-        "motion": 4,
-        "physics": 4,
+        "motion": 5,
+        "physics": 5,
         "visual": 4.0,
-        "audio": 2.5
+        "audio": 1.5
       },
       "subscores": {
         "objects": {
@@ -286,12 +286,12 @@
           "image_quality": 4
         },
         "audio": {
-          "sound_fit": 3,
-          "sync": 2
+          "sound_fit": 2,
+          "sync": 1
         }
       },
-      "display_score": "3.81",
-      "comment": "开场时，猫的后半身被画面左边缘裁掉。黄色双肩包用了拉链，缺少抽绳。约 3 秒时，包身随猫的重心倾斜，随后回落。约 4 秒时只露出尾巴。配乐清楚，碰包和落地声很难分辨。",
+      "display_score": "3.94",
+      "comment": "原片前 4 帧是带黑边的参考照，播放版从室内镜头开始。黄色双肩包用了拉链。约 3 秒时，包身受力倾斜后回落，约 4 秒只露尾巴。配乐下很难听清碰包和落地声。",
       "poster": "posters/kling-4.5-preview.webp",
       "brand": "kling",
       "settings": {
@@ -314,9 +314,9 @@
         "scene_camera": 2,
         "action": 3,
         "motion": 4,
-        "physics": 3,
+        "physics": 2,
         "visual": 4.5,
-        "audio": 3.0
+        "audio": 3.5
       },
       "subscores": {
         "objects": {
@@ -329,11 +329,11 @@
         },
         "audio": {
           "sound_fit": 3,
-          "sync": 3
+          "sync": 4
         }
       },
-      "display_score": "3.50",
-      "comment": "猫与围巾的细节清楚，近景同时裁掉部分猫和包。包采用拉链开口，结尾臀部仍明显可见，包身受力变化小。背景音乐较突出，关键接触声较弱。",
+      "display_score": "3.44",
+      "comment": "猫和围巾细节清楚。近景里只见拉链开口，无法辨认双肩结构。后腿进入后臀部仍明显外露，包口和侧壁几乎没随重量变化。",
       "poster": "posters/2.6-flash.webp",
       "brand": "seedance",
       "settings": {

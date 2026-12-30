@@ -1,0 +1,34 @@
+{
+  "title": "Cat vs. Soccer Ball",
+  "prompt": "Keep the cat’s appearance and blue-and-white striped scarf identical to the reference image. In a bright living room, the cat lies on a soft, springy light gray sofa. A mini soccer ball is thrown at high speed from close to the camera toward the space behind the sofa. As soon as the cat sees the ball, it leaps high into the air to catch it and lets out a short meow, but misses the ball completely. The entire action is quick and fluid, with no slow motion. Use a fixed camera and a single continuous shot. Keep the movements of the cat and the ball fully in frame. Include only natural meowing and movement sounds, with no background noise or music.",
+  "short_names": {
+    "visual": "Visuals",
+    "audio": "Audio",
+    "football": "Ball accuracy",
+    "aesthetics": "Aesthetics"
+  },
+  "metrics": {
+    "subject": "Subject consistency",
+    "objects": "Object fidelity",
+    "scarf": "Scarf fidelity",
+    "football": "Mini soccer ball accuracy",
+    "scene_camera": "Scene and camera",
+    "action": "Action completion",
+    "motion": "Motion quality",
+    "physics": "Physical realism",
+    "visual": "Cinematography and image quality",
+    "aesthetics": "Cinematography",
+    "image_quality": "Image quality",
+    "audio": "Sound quality and synchronization",
+    "sound_fit": "Sound quality and fit",
+    "sync": "Audio timing"
+  },
+  "comments": {
+    "happywan": "The cushion compresses convincingly and the fur is especially clear. The front paws are still low as the ball passes the cat’s face, so it is hard to tell if the cat misses.",
+    "2.5": "This is the clearest example of a high leap and a miss. The ball passes behind the cat’s ear and continues in the same direction as the paws close in front of the body. The whole jump plays in obvious slow motion.",
+    "2.6": "The cat jumps high and turns in midair. The ball reappears from behind the paws, but it is unclear whether they grazed it. The cat stays airborne for about two seconds.",
+    "2.0": "The cat swats the ball away with both paws while still on the cushion. It makes a small hop only after the ball has gone. The ball also slows abruptly before the paws come together.",
+    "2.6-flash": "As the cat lunges sideways, the ball passes in front of its face and belly, then bounces on the far cushion. The pattern on the ball distorts repeatedly. The shot crops the top of the cat’s head and then its face as it lands.",
+    "kling-4.5-preview": "The cat stays on the dining table from the reference photo. It makes a short hop as it chases the ball. The ball and front paws move above the frame. Voices are audible at the start and end."
+  }
+}

@@ -1,0 +1,343 @@
+{
+  "title": "小猫扑球",
+  "version": "V1.3",
+  "reference": "reference/cat.jpg",
+  "prompt": "保持参考图中小猫的外貌和蓝白条纹围巾不变。明亮的客厅里，小猫趴在柔软且富有弹性的浅灰色沙发上。一个迷你足球从镜头前方由近向远高速抛向沙发后方。小猫看到球后立即高高腾空跃起扑球，发出一声短促的猫叫，但没有碰到球。整个过程迅速连贯，无慢动作。固定镜头，一镜到底，完整呈现小猫和足球的运动过程。仅保留自然的猫叫声和动作声，无背景音和配乐。",
+  "settings": {
+    "ratio": "9:16",
+    "duration": 5,
+    "generate_audio": true
+  },
+  "fps": 24,
+  "frames": 121,
+  "poster_position": "10%",
+  "method": {
+    "scale": [
+      1,
+      5
+    ],
+    "rounding": "ROUND_HALF_UP",
+    "decimals": 2,
+    "blind": false,
+    "samples_per_model": 1,
+    "dimensions": [
+      {
+        "id": "subject",
+        "name": "主体一致性",
+        "weight": 0.125,
+        "subitems": []
+      },
+      {
+        "id": "objects",
+        "name": "物品还原度",
+        "weight": 0.125,
+        "subitems": [
+          {
+            "id": "scarf",
+            "name": "围巾还原度",
+            "weight": 0.5
+          },
+          {
+            "id": "football",
+            "name": "迷你足球准确性",
+            "weight": 0.5
+          }
+        ]
+      },
+      {
+        "id": "scene_camera",
+        "name": "场景与镜头遵循",
+        "weight": 0.125,
+        "subitems": []
+      },
+      {
+        "id": "action",
+        "name": "动作完成度",
+        "weight": 0.125,
+        "subitems": []
+      },
+      {
+        "id": "motion",
+        "name": "运动质量",
+        "weight": 0.125,
+        "subitems": []
+      },
+      {
+        "id": "physics",
+        "name": "物理合理性",
+        "weight": 0.125,
+        "subitems": []
+      },
+      {
+        "id": "visual",
+        "name": "画面美感与技术画质",
+        "weight": 0.125,
+        "subitems": [
+          {
+            "id": "aesthetics",
+            "name": "画面美感",
+            "weight": 0.5
+          },
+          {
+            "id": "image_quality",
+            "name": "技术画质",
+            "weight": 0.5
+          }
+        ],
+        "short_name": "视觉表现"
+      },
+      {
+        "id": "audio",
+        "name": "声音质量与音画同步",
+        "weight": 0.125,
+        "subitems": [
+          {
+            "id": "sound_fit",
+            "name": "声音质量与场景适配性",
+            "weight": 0.5
+          },
+          {
+            "id": "sync",
+            "name": "音画同步性",
+            "weight": 0.5
+          }
+        ],
+        "short_name": "声音表现"
+      }
+    ]
+  },
+  "samples": [
+    {
+      "rank": 1,
+      "id": "happywan",
+      "name": "HappyWan",
+      "video": "display/happywan.mp4",
+      "scores": {
+        "subject": 5,
+        "objects": 5.0,
+        "scene_camera": 2,
+        "action": 3,
+        "motion": 4,
+        "physics": 5,
+        "visual": 4.5,
+        "audio": 4.0
+      },
+      "subscores": {
+        "objects": {
+          "scarf": 5,
+          "football": 5
+        },
+        "visual": {
+          "aesthetics": 4,
+          "image_quality": 5
+        },
+        "audio": {
+          "sound_fit": 4,
+          "sync": 4
+        }
+      },
+      "display_score": "4.06",
+      "comment": "坐垫受力和毛发尤其清楚，但球从脸前掠过时前爪仍偏低，未能确认扑空。",
+      "poster": "posters/happywan.webp",
+      "brand": "happywan",
+      "settings": {
+        "resolution": "1080p",
+        "seed": null
+      }
+    },
+    {
+      "rank": 2,
+      "id": "2.5",
+      "name": "Seedance 2.5",
+      "video": "originals/2.5.mp4",
+      "scores": {
+        "subject": 4,
+        "objects": 5.0,
+        "scene_camera": 2,
+        "action": 4,
+        "motion": 4,
+        "physics": 5,
+        "visual": 4.0,
+        "audio": 3.5
+      },
+      "subscores": {
+        "objects": {
+          "scarf": 5,
+          "football": 5
+        },
+        "visual": {
+          "aesthetics": 4,
+          "image_quality": 4
+        },
+        "audio": {
+          "sound_fit": 3,
+          "sync": 4
+        }
+      },
+      "display_score": "3.94",
+      "comment": "最容易核实高跳扑空。球被耳后轮廓遮住后沿原方向重现，双爪合在身前。整段跳跃有明显慢放。",
+      "poster": "posters/2.5.webp",
+      "brand": "seedance",
+      "settings": {
+        "resolution": "720p",
+        "seed": 130
+      },
+      "seed_label": "0130"
+    },
+    {
+      "rank": 3,
+      "id": "2.6",
+      "name": "Seedance 2.6",
+      "video": "originals/2.6.mp4",
+      "scores": {
+        "subject": 4,
+        "objects": 4.0,
+        "scene_camera": 2,
+        "action": 4,
+        "motion": 4,
+        "physics": 5,
+        "visual": 4.5,
+        "audio": 3.5
+      },
+      "subscores": {
+        "objects": {
+          "scarf": 5,
+          "football": 3
+        },
+        "visual": {
+          "aesthetics": 5,
+          "image_quality": 4
+        },
+        "audio": {
+          "sound_fit": 3,
+          "sync": 4
+        }
+      },
+      "display_score": "3.88",
+      "comment": "高跳和转身清楚，球从爪后再出现。无法确认有没有擦到，空中动作持续约两秒。",
+      "poster": "posters/2.6.webp",
+      "brand": "seedance",
+      "settings": {
+        "resolution": "720p",
+        "seed": 130
+      },
+      "seed_label": "0130"
+    },
+    {
+      "rank": 4,
+      "id": "2.0",
+      "name": "Seedance 2.0",
+      "video": "originals/2.0.mp4",
+      "scores": {
+        "subject": 4,
+        "objects": 5.0,
+        "scene_camera": 5,
+        "action": 2,
+        "motion": 3,
+        "physics": 3,
+        "visual": 4.0,
+        "audio": 3.5
+      },
+      "subscores": {
+        "objects": {
+          "scarf": 5,
+          "football": 5
+        },
+        "visual": {
+          "aesthetics": 4,
+          "image_quality": 4
+        },
+        "audio": {
+          "sound_fit": 3,
+          "sync": 4
+        }
+      },
+      "display_score": "3.69",
+      "comment": "先在垫上合爪击偏来球，球飞走后才小跳。合爪前另有一次明显减速。",
+      "poster": "posters/2.0.webp",
+      "brand": "seedance",
+      "settings": {
+        "resolution": "720p",
+        "seed": 130
+      },
+      "seed_label": "0130"
+    },
+    {
+      "rank": 5,
+      "id": "2.6-flash",
+      "name": "Seedance 2.6 Flash",
+      "video": "originals/2.6-flash.mp4",
+      "scores": {
+        "subject": 4,
+        "objects": 4.0,
+        "scene_camera": 2,
+        "action": 3,
+        "motion": 3,
+        "physics": 3,
+        "visual": 4.0,
+        "audio": 4.0
+      },
+      "subscores": {
+        "objects": {
+          "scarf": 5,
+          "football": 3
+        },
+        "visual": {
+          "aesthetics": 4,
+          "image_quality": 4
+        },
+        "audio": {
+          "sound_fit": 3,
+          "sync": 5
+        }
+      },
+      "display_score": "3.38",
+      "comment": "侧扑时球从脸前移至腹前，随后在远侧座垫弹起。球面多次变形，头顶和落地时的脸都被裁。",
+      "poster": "posters/2.6-flash.webp",
+      "brand": "seedance",
+      "settings": {
+        "resolution": "720p",
+        "seed": 130
+      },
+      "seed_label": "0130"
+    },
+    {
+      "rank": 5,
+      "id": "kling-4.5-preview",
+      "name": "Kling 4.5 Preview",
+      "video": "display/kling-4.5-preview.mp4",
+      "scores": {
+        "subject": 5,
+        "objects": 4.0,
+        "scene_camera": 1,
+        "action": 3,
+        "motion": 4,
+        "physics": 3,
+        "visual": 3.0,
+        "audio": 4.0
+      },
+      "subscores": {
+        "objects": {
+          "scarf": 5,
+          "football": 3
+        },
+        "visual": {
+          "aesthetics": 3,
+          "image_quality": 3
+        },
+        "audio": {
+          "sound_fit": 3,
+          "sync": 5
+        }
+      },
+      "display_score": "3.38",
+      "comment": "仍站在参考照的餐桌上。追球时有短促小跳，球和前爪越过上沿，首尾可听到人声。",
+      "poster": "posters/kling-4.5-preview.webp",
+      "brand": "kling",
+      "settings": {
+        "resolution": "1080p",
+        "seed": null
+      }
+    }
+  ]
+}
