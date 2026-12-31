@@ -31,7 +31,7 @@ export function buildLeaderboard(tasks) {
     model.display_score = displayScore(model.mean, decimals);
   }
   samples.sort((a, b) => b.mean - a.mean);
-  // Task-specific items (e.g. ball vs. backpack) belong only on their own boards.
+  // Scene-specific criteria (e.g. ball vs. backpack) stay in the clip details.
   const metrics = dimensions.map((dim) => ({ ...dim, subitems: [] }));
   return { samples, tasks, method: { scale, decimals, dimensions: metrics } };
 }

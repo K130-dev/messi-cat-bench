@@ -81,8 +81,9 @@ def check_task(task, media, brands, models):
     folder = ROOT / task["id"]
     data = read(asset(folder, "benchmark.json"))
     check_english(task, data, folder)
-    if task.get("art"):
-        asset(folder, task["art"])
+    for field in ("art", "banner"):
+        if task.get(field):
+            asset(folder, task[field])
     if data.get("reference"):
         asset(folder, data["reference"])
     method = data["method"]

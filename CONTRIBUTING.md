@@ -17,7 +17,7 @@ python3 serve.py
 
 ## 新增题目
 
-1. 在 `tasks/<id>/` 建立目录，使用固定的英文小写 ID。在[题目库](tasks/index.json)添加一行对象，填写 `id`、`number`、`name` 和 `description`。第一项是首页默认题目。可选的 `art` 指向本题横幅，建议采用浅灰底的 3∶1 横图，主体在画面中部偏右。省略时使用全站猫标志。
+1. 在 `tasks/<id>/` 建立目录，使用固定的英文小写 ID。在[题目库](tasks/index.json)添加一行对象，填写 `id`、`number`、`name` 和 `description`。第一项是首页默认场景。`art` 用作场景导航缩略图，建议浅色背景。`banner` 用作场景横幅，建议使用 3∶1 横图，主体偏右、左侧留暗部放标题。两项均可省略，缺少横幅时依次回退到缩略图和全站猫标志。
 2. 参照[公开数据示例](tasks/cat-backpack/benchmark.json)填写同目录的 `benchmark.json`。保留本题提示词、公开参数和评分结果，所有素材路径均相对该目录。参考照使用 `reference`，没有参考图可省略。只添加已决定公开的数据和素材。
 3. `samples` 中每项对应一个模型。填写唯一的 `id`、名称、名次、评论、`video`、`poster`、`scores`、`subscores` 和保留小数位的字符串 `display_score`。同一题使用相同画幅、帧率与帧数的 MP4，推荐 H.264 和 AAC。时间轴从第 0 帧到第 `frames - 1` 帧。封面可以通过 FFmpeg 提取。共用参数放在顶层 `settings`，各模型不同的分辨率和种子放在 `samples[].settings`，未指定种子时填 `null`。
 4. 在 `method.dimensions` 中定义评分项和权重。独立评分项取整数，含小项的维度先加权计算，最后汇总并四舍五入。排行榜可用 `short_name` 设置中文简称，在英文文件的 `short_names` 中按评分项 ID 设置对应英文简称。明细和 CSV 仍使用完整名称。
@@ -25,7 +25,7 @@ python3 serve.py
 
 ## 跨题总榜
 
-- [总榜](https://k130-dev.github.io/messi-cat-bench/?lang=zh#ranking)自动读取题目库中的所有题目。[单题榜](https://k130-dev.github.io/messi-cat-bench/?task=cat-football&lang=zh#task-ranking)保留本题小项、评语和 CSV。新增题目无需改动排序代码，仓库首页的表格和截图需同步更新。
+- [总榜](https://k130-dev.github.io/messi-cat-bench/?lang=zh#ranking)自动汇总所有场景，点击表头排序，点击模型名查看各场景的得分和评语。CSV 包含跨场景的总分、八维均分和各场景得分。各题独有的小项在[样片库](https://k130-dev.github.io/messi-cat-bench/?lang=zh#gallery)的评分明细和两两对比中查看。新增题目无需改动排序代码，仓库首页的表格和截图需同步更新。
 - 同一个模型在各题中使用相同的 `id`、名称和品牌。八个主维度沿用示例中的 ID，每项权重均为 0.125。不同题目的小项可以不同，例如在物品还原度下分别评价背包和足球。
 - [计分逻辑](scores.js)先按模型和主维度 ID 求各题 `scores` 的算术平均，再平均八个维度。模型只计入已测题目，缺测时会在模型名旁显示已测题数和总题数。排名按未舍入的分数计算，同分并列。综合评分展示时四舍五入到两位小数，单题的 `display_score` 仅用于展示。
 - 使用 Node.js 22.7+ 运行 `node --test scores.test.mjs`，可验证多题合并、缺测、并列和舍入。

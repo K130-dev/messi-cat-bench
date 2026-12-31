@@ -5,6 +5,7 @@
     "name": "小猫扑球",
     "description": "小猫从沙发上跃起，短叫一声，扑向飞来的迷你足球，却扑了个空。",
     "art": "hero.webp",
+    "banner": "banner.webp",
     "en": {
       "name": "Cat vs. Soccer Ball",
       "description": "The cat leaps from the sofa with a short meow and takes a swipe at a flying mini soccer ball, but misses."
@@ -16,6 +17,7 @@
     "name": "小猫钻书包",
     "description": "固定镜头，一镜到底。小猫钻进黄色束口双肩包，最后只露出尾巴。",
     "art": "hero.webp",
+    "banner": "banner.webp",
     "en": {
       "name": "Cat in a Backpack",
       "description": "In one continuous, fixed shot, the cat climbs into a yellow drawstring backpack until only its tail is visible."
