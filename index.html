@@ -10,24 +10,23 @@
     <title>Messi Cat Bench · AI 视频生成评测</title>
     <link rel="icon" href="assets/messi.svg" />
     <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="style.css?v=7" />
-    <script type="module" src="app.js?v=7"></script>
+    <link rel="stylesheet" href="style.css?v=8" />
+    <script type="module" src="app.js?v=8"></script>
   </head>
   <body>
     <header>
       <div class="wrap mast">
         <a class="brand" href="./">
           <img width="37" height="37" src="assets/messi.svg" alt="" />
-          <span>Messi Cat <b>Bench</b></span>
-          <span class="descriptor" data-en="AI Video Benchmark">AI 视频生成评测</span>
+          <span>Messi Cat Bench</span>
         </a>
         <nav aria-label="主导航" data-label="Main navigation">
-          <a href="#gallery"><svg><use href="assets/icons.svg?v=7#i-gallery" /></svg><span data-en="Gallery">样片库</span></a>
-          <a href="#ranking"><svg><use href="assets/icons.svg?v=7#i-ranking" /></svg><span data-en="Leaderboard">排行榜</span></a>
+          <a href="#gallery"><span data-en="Gallery">样片库</span></a>
+          <a href="#ranking"><span data-en="Leaderboard">排行榜</span></a>
         </nav>
         <div class="tools">
           <button id="language" aria-label="Switch to English" data-label="切换到中文">
-            <svg><use href="assets/icons.svg?v=7#i-globe" /></svg><span data-en="中文">EN</span>
+            <svg><use href="assets/icons.svg?v=8#i-globe" /></svg><span data-en="中文">EN</span>
           </button>
           <a
             href="https://github.com/K130-dev/messi-cat-bench"
@@ -35,7 +34,7 @@
             rel="noopener noreferrer"
             aria-label="GitHub 公开仓库"
             data-label="Public GitHub repository"
-            ><svg><use href="assets/icons.svg?v=7#i-github" /></svg> <span>GitHub</span></a
+            ><svg><use href="assets/icons.svg?v=8#i-github" /></svg> <span>GitHub</span></a
           >
         </div>
       </div>
@@ -44,54 +43,42 @@
     <p class="wrap" id="loading" role="status"><span data-en="Loading results…">正在载入评测数据…</span></p>
     <main class="wrap" hidden>
       <section id="gallery" aria-label="样片库" data-label="Gallery" hidden>
-        <aside aria-labelledby="scene-heading">
-          <h2 id="scene-heading">
-            <svg><use href="assets/icons.svg?v=7#i-scenes" /></svg>
-            <span data-en="Scenes">评测场景</span><small id="scene-count"></small>
-          </h2>
-          <div id="scenes"></div>
-        </aside>
-        <div class="screening">
-          <div class="hero">
-            <img id="art" alt="" fetchpriority="high" />
-            <div class="intro">
-              <div class="eyebrow"><span id="number"></span><span id="version"></span></div>
-              <h1 id="topic"></h1>
-              <p id="description"></p>
-              <div class="actions">
-                <button id="prompt">
-                  <svg><use href="assets/icons.svg?v=7#i-doc" /></svg><span data-en="View prompt">查看提示词</span>
-                </button>
-                <button id="reference">
-                  <svg><use href="assets/icons.svg?v=7#i-image" /></svg><span data-en="Reference">参考图</span>
-                </button>
-              </div>
-            </div>
-          </div>
-          <div class="toolbar">
-            <h2><span data-en="Model samples">模型样片</span><small id="count"></small></h2>
-            <div id="specs"></div>
+        <div class="scene-head">
+          <div id="scenes" role="navigation" aria-label="评测场景" data-label="Scenes"></div>
+          <p id="description"></p>
+          <div class="actions">
+            <button id="prompt">
+              <svg><use href="assets/icons.svg?v=8#i-doc" /></svg><span data-en="Prompt">提示词</span>
+            </button>
+            <button id="reference">
+              <svg><use href="assets/icons.svg?v=8#i-image" /></svg><span data-en="Reference">参考图</span>
+            </button>
             <button class="primary" id="pair">
-              <svg><use href="assets/icons.svg?v=7#i-pair" /></svg><span data-en="Compare two">两两对比</span>
+              <svg><use href="assets/icons.svg?v=8#i-pair" /></svg><span data-en="Compare two">两两对比</span>
             </button>
           </div>
-          <div id="cards"></div>
-          <p id="scope"></p>
         </div>
+        <div class="toolbar">
+          <div id="specs"></div>
+          <div class="layout" role="group" aria-label="样片布局" data-label="Gallery layout">
+            <button id="overview" aria-pressed="true" aria-label="紧凑视图" title="紧凑视图" data-label="Compact view">
+              <svg><use href="assets/icons.svg?v=8#i-contact" /></svg>
+            </button>
+            <button id="large" aria-pressed="false" aria-label="大图视图" title="大图视图" data-label="Large view">
+              <svg><use href="assets/icons.svg?v=8#i-grid" /></svg>
+            </button>
+          </div>
+        </div>
+        <div id="cards"></div>
+        <p id="scope"></p>
       </section>
       <section id="ranking" aria-labelledby="rank-title" hidden>
         <div class="rank-heading">
-          <div>
-            <div class="eyebrow">Messi Cat Bench</div>
-            <h1 id="rank-title" data-en="Model leaderboard">模型总榜</h1>
-            <p data-en="We average each metric across scenes, then give the eight averages equal weight. Scores are out of 5.">每个维度先跨场景求平均，再将八个维度的均分等权平均，满分 5 分。</p>
-          </div>
+          <h1 id="rank-title" data-en="Leaderboard">模型总榜</h1>
           <div id="stats"></div>
-        </div>
-        <div class="toolbar">
-          <h2><span data-en="Model scores">八维评分</span></h2>
+          <p data-en="Each metric is averaged across scenes. The overall score is the mean of the eight metrics, out of 5.">每个维度先跨场景求平均，再将八个维度的均分等权平均，满分 5 分。</p>
           <a class="button" id="csv" download>
-            <svg><use href="assets/icons.svg?v=7#i-download" /></svg><span data-en="Download CSV">下载 CSV</span>
+            <svg><use href="assets/icons.svg?v=8#i-download" /></svg><span data-en="Download CSV">下载 CSV</span>
           </a>
         </div>
         <div class="table-scroll" tabindex="0" role="region" aria-label="模型评分表" data-label="Model score table">
@@ -116,7 +103,7 @@
       <div class="dialog-head">
         <h2 id="detail-title"></h2>
         <button class="icon close" aria-label="关闭" data-label="Close">
-          <svg><use href="assets/icons.svg?v=7#i-close" /></svg>
+          <svg><use href="assets/icons.svg?v=8#i-close" /></svg>
         </button>
       </div>
       <div id="content"></div>
@@ -128,7 +115,7 @@
           <span data-en="Scores">查看分项</span>
         </button>
         <button class="icon close" aria-label="关闭" data-label="Close">
-          <svg><use href="assets/icons.svg?v=7#i-close" /></svg>
+          <svg><use href="assets/icons.svg?v=8#i-close" /></svg>
         </button>
       </div>
       <div id="stage"></div>
@@ -155,11 +142,11 @@
             aria-label="上一帧"
             data-label="Previous frame"
           >
-            <svg><use href="assets/icons.svg?v=7#i-step" /></svg>
+            <svg><use href="assets/icons.svg?v=8#i-step" /></svg>
           </button>
           <button id="toggle" class="primary icon" aria-label="播放" data-label="Play" autofocus></button>
           <button id="next" class="icon" title="下一帧 (→)" aria-label="下一帧" data-label="Next frame">
-            <svg><use href="assets/icons.svg?v=7#i-step" /></svg>
+            <svg><use href="assets/icons.svg?v=8#i-step" /></svg>
           </button>
           <select id="speed" aria-label="播放速度" data-label="Playback speed">
             <option value="0.25">0.25×</option>
@@ -176,7 +163,7 @@
             data-label="Loop"
             aria-pressed="false"
           >
-            <svg><use href="assets/icons.svg?v=7#i-loop" /></svg>
+            <svg><use href="assets/icons.svg?v=8#i-loop" /></svg>
           </button>
         </div>
         <p id="error" role="alert" hidden>

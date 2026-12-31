@@ -17,11 +17,11 @@ python3 serve.py
 
 ## 新增题目
 
-1. 在 `tasks/<id>/` 建立目录，使用固定的英文小写 ID。在[题目库](tasks/index.json)添加一行对象，填写 `id`、`number`、`name` 和 `description`。第一项是首页默认场景。`art` 用作场景导航缩略图，建议浅色背景。`banner` 用作场景横幅，建议使用 3∶1 横图，主体偏右、左侧留暗部放标题。两项均可省略，缺少横幅时依次回退到缩略图和全站猫标志。
+1. 在 `tasks/<id>/` 建立目录，使用固定的英文小写 ID。在[题目库](tasks/index.json)添加一行对象，填写 `id`、`number`、`name` 和 `description`。样片库顶部按这里的顺序列出场景名，第一项是默认场景。场景名宜简短，说明中写清需要观察的动作和结果。
 2. 参照[公开数据示例](tasks/cat-backpack/benchmark.json)填写同目录的 `benchmark.json`。保留本题提示词、公开参数和评分结果，所有素材路径均相对该目录。参考照使用 `reference`，没有参考图可省略。只添加已决定公开的数据和素材。
 3. `samples` 中每项对应一个模型。填写唯一的 `id`、名称、名次、评论、`video`、`poster`、`scores`、`subscores` 和保留小数位的字符串 `display_score`。同一题使用相同画幅、帧率与帧数的 MP4，推荐 H.264 和 AAC。时间轴从第 0 帧到第 `frames - 1` 帧。封面可以通过 FFmpeg 提取。共用参数放在顶层 `settings`，各模型不同的分辨率和种子放在 `samples[].settings`，未指定种子时填 `null`。
 4. 在 `method.dimensions` 中定义评分项和权重。独立评分项取整数，含小项的维度先加权计算，最后汇总并四舍五入。排行榜可用 `short_name` 设置中文简称，在英文文件的 `short_names` 中按评分项 ID 设置对应英文简称。明细和 CSV 仍使用完整名称。
-5. 运行 `python3 validate.py` 检查素材路径、权重、分数与名次。安装 FFmpeg 后可运行 `python3 validate.py --media` 同时核对帧数、帧率、宽高比和音轨。预览时若竖屏封面裁掉关键动作，可在 `benchmark.json` 顶层用 `poster_position` 调整纵向取景，默认值为 `"72%"`。
+5. 运行 `python3 validate.py` 检查素材路径、权重、分数与名次。安装 FFmpeg 后可运行 `python3 validate.py --media` 同时核对帧数、帧率、宽高比和音轨。紧凑和大图视图都按 `settings.ratio` 展示完整画面，封面请选用原画幅的视频帧。
 
 ## 跨题总榜
 

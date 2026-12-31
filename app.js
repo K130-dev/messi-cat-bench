@@ -44,16 +44,11 @@ function taskUrl(task) {
 }
 
 function scenes(tasks, current) {
-  $("#scene-count").textContent = tasks.length;
-  $("#scenes").innerHTML = tasks.map((task) => {
-    const art = task.art ? `tasks/${task.id}/${task.art}` : "assets/messi.svg";
-    return `<a class="scene" href="${escape(taskUrl(task))}" ${task === current ? 'aria-current="page"' : ""}>
-      <img loading="lazy" src="${escape(art)}" alt="">
-      <span><small>${escape(task.number)}</small><strong>${escape(task.name)}</strong>
-        ${task === current ? icon("check") : ""}
-      </span>
-    </a>`;
-  }).join("");
+  $("#scenes").innerHTML = tasks.map((task) => `
+    <a class="scene" href="${escape(taskUrl(task))}" ${task === current ? 'aria-current="page"' : ""}>
+      ${task === current ? `<h1 id="topic">${escape(task.name)}</h1>` : escape(task.name)}
+      <small>${escape(task.number)}</small>
+    </a>`).join("");
   $("#scenes [aria-current]").scrollIntoView({ block: "nearest", inline: "nearest" });
 }
 
@@ -68,19 +63,9 @@ function generationInfo(sample, data) {
   ].filter(Boolean).join(" · ");
 }
 
-function isWide(ratio) {
-  const [width, height] = ratio.split(":").map(Number);
-  return width >= height;
-}
-
 function topic(task, data, base) {
   const { prompt, reference, settings, fps } = data;
-  $("#number").textContent = "SCENE " + task.number;
-  $("#version").textContent = data.version;
-  $("#topic").textContent = task.name;
   $("#description").textContent = task.description;
-  $("#art").src = task.banner ? base + task.banner : task.art ? base + task.art : "assets/messi.svg";
-  $("#art").classList.toggle("generic", !task.banner);
   $("#reference").hidden = !reference;
   $("#reference").onclick = () =>
     detail(
@@ -88,12 +73,14 @@ function topic(task, data, base) {
       `<img class="original" alt="${t("本题使用的主体参考图", "Original image supplied to the models")}" src="${escape(base + reference)}">`,
     );
   const params = [
-    ["clock", settings.duration + t(" 秒", " s")],
-    [isWide(settings.ratio) ? "screen" : "phone", settings.ratio],
-    ["frames", fps + " FPS"],
-    ...(settings.generate_audio ? [["sound", t("有声", "Audio")]] : []),
+    data.samples.length + t(" 款模型", " models"),
+    settings.duration + t(" 秒", " s"),
+    settings.ratio,
+    fps + " fps",
+    settings.generate_audio && t("有声", "Audio"),
+    data.version,
   ];
-  $("#specs").innerHTML = params.map(([id, name]) => `<span>${icon(id)}${escape(name)}</span>`).join("");
+  $("#specs").innerHTML = params.filter(Boolean).map((label) => `<span>${escape(label)}</span>`).join("");
   $("#prompt").onclick = () => {
     const groups = new Map();
     for (const sample of data.samples) {
@@ -223,12 +210,47 @@ function attachClip(card, sample, base, fps) {
   };
 }
 
+function setupLayout(cards) {
+  const buttons = document.querySelectorAll(".layout button");
+  const key = "messi-cat-bench.layout";
+  function apply(layout) {
+    cards.classList.toggle("large", layout === "large");
+    for (const button of buttons) button.setAttribute("aria-pressed", String(button.id === layout));
+  }
+  try {
+    if (sessionStorage.getItem(key) === "large") apply("large");
+  } catch {
+    // In private mode the controls still work for the current page.
+  }
+  for (const button of buttons) {
+    button.onclick = () => {
+      apply(button.id);
+      try {
+        sessionStorage.setItem(key, button.id);
+      } catch {
+        // Storage is optional.
+      }
+    };
+  }
+}
+
+function metricBars(sample, method) {
+  const values = method.dimensions.map(({ id, name, short_name }) => {
+    const value = sample.scores[id];
+    const label = (short_name ?? name) + " " + value;
+    return `<span style="--value: ${value / method.scale[1] * 100}%" data-label="${escape(label)}"></span>`;
+  });
+  return `<span class="metrics" aria-hidden="true">${values.join("")}</span>`;
+}
+
 function gallery(data, base, rows) {
-  const { samples, settings } = data;
+  const { samples, settings, method } = data;
   const showPair = createPairPlayer(data, rows, base);
-  $("#cards").classList.toggle("wide", isWide(settings.ratio));
-  if (data.poster_position) $("#cards").style.setProperty("--poster-position", data.poster_position);
-  $("#count").textContent = samples.length;
+  const [width, height] = settings.ratio.split(":").map(Number);
+  const cards = $("#cards");
+  cards.classList.toggle("wide", width >= height);
+  cards.style.setProperty("--ratio", width + " / " + height);
+  setupLayout(cards);
   $("#pair").hidden = samples.length < 2;
   $("#pair").onclick = () => {
     pauseGallery();
@@ -240,10 +262,9 @@ function gallery(data, base, rows) {
     const name = escape(sample.name);
     const card = document.createElement("article");
     const resolution = sample.settings?.resolution ?? settings.resolution;
+    const action = t("查看评分明细", "View score breakdown");
     card.innerHTML = `
-      <button class="card-head" aria-label="${name} ${sample.display_score} ${t("分，查看评分明细", "points, view score breakdown")}">
-        <strong>${modelLabel(sample)}</strong><span class="score">${sample.display_score}${icon("down")}</span>
-      </button>
+      <h2><button class="clip-title" aria-label="${name} · ${action}">${modelLabel(sample)}</button></h2>
       <button class="poster" aria-label="${t("播放样片", "Play clip")} ${name}">
         <img loading="lazy" src="${escape(base + sample.poster)}" alt="">
         <span class="playbar"><span class="play-icon">${icon("play")}</span>${length}
@@ -251,10 +272,17 @@ function gallery(data, base, rows) {
         </span>
         <span class="retry" role="alert" hidden>${t("加载失败，点击重试", "Couldn’t load clip. Tap to retry.")}</span>
       </button>
-      <video hidden controls playsinline preload="none" aria-label="${name} ${t("样片", "clip")}"></video>`;
-    card.querySelector(".card-head").onclick = () => breakdown(sample, rows);
+      <video hidden controls playsinline preload="none" aria-label="${name} ${t("样片", "clip")}"></video>
+      <button class="card-head" aria-label="${name} ${sample.display_score} / ${method.scale[1]} · ${action}">
+        <span class="score">${sample.display_score}</span><small>/ ${method.scale[1]}</small>
+        ${metricBars(sample, method)}${icon("down")}
+      </button>
+      <p class="review">${escape(sample.comment)}</p>`;
+    const showScores = () => breakdown(sample, rows);
+    card.querySelector(".clip-title").onclick = showScores;
+    card.querySelector(".card-head").onclick = showScores;
     attachClip(card, sample, base, data.fps);
-    $("#cards").append(card);
+    cards.append(card);
   }
 }
 
@@ -262,12 +290,12 @@ function ranking(data) {
   const { samples, tasks } = data;
   const rows = scoreRows(data.method);
   const stats = [
-    [samples.length, t("参评模型", "Models")],
-    [tasks.length, t("评测场景", "Scenes")],
-    [tasks.reduce((sum, task) => sum + task.data.samples.length, 0), t("视频样片", "Clips")],
+    [samples.length, t("款模型", "models")],
+    [tasks.length, t("个场景", "scenes")],
+    [tasks.reduce((sum, task) => sum + task.data.samples.length, 0), t("条样片", "clips")],
   ];
   $("#stats").innerHTML = stats.map(([count, label]) =>
-    `<span><strong>${count}</strong>${label}</span>`).join("");
+    `<span><strong>${count}</strong> ${label}</span>`).join("");
 
   let active = rows[0];
   let ascending = false;
